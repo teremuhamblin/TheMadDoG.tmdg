@@ -4,23 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="TheMadDoG.tmdg : sécurité des systèmes, recherche en laboratoire, Red Team autorisée et amélioration défensive.">
-  <meta name="theme-color" content="#090b10">
-  <title>TheMadDoG.tmdg — Sécurité, recherche & défense>
+  <meta name="theme-color" content="#07080d">
+  <meta name="color-scheme" content="dark light">
+  <meta property="og:title" content="TheMadDoG.tmdg — Sécurité, recherche & défense">
+  <meta property="og:description" content="Portfolio sécurité : Red Team autorisée, threat intelligence, résultats vérifiables.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://teremuhamblin.github.io/TheMadDoG.tmdg/">
+  <link rel="canonical" href="https://teremuhamblin.github.io/TheMadDoG.tmdg/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080d'/%3E%3Cpath d='M16 46L32 16l16 30-16-8z' fill='none' stroke='%23b38cff' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <title>TheMadDoG.tmdg — Sécurité, recherche &amp; défense</title>
 
   <script>
     (() => {
+      const root = document.documentElement;
+      root.classList.add("js");
       try {
-        const savedTheme = localStorage.getItem("tmdg-theme");
-        const preferredTheme = matchMedia("(prefers-color-scheme: light)").matches
-          ? "light"
-          : "dark";
-
-        document.documentElement.dataset.theme =
-          savedTheme === "light" || savedTheme === "dark"
-            ? savedTheme
-            : preferredTheme;
+        const saved = localStorage.getItem("tmdg-theme");
+        const pref = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        root.dataset.theme = saved === "light" || saved === "dark" ? saved : pref;
       } catch {
-        document.documentElement.dataset.theme = "dark";
+        root.dataset.theme = "dark";
       }
     })();
   </script>
@@ -28,38 +31,41 @@
   <style>
     :root {
       color-scheme: dark;
-      --bg: #090b10;
-      --surface: #10141c;
-      --surface-alt: #171d28;
-      --text: #f4f6fa;
-      --muted: #a6afbd;
+      --bg: #07080d;
+      --surface: #0e1118;
+      --surface-alt: #151a24;
+      --text: #f3f5fa;
+      --muted: #9aa4b5;
       --accent: #b38cff;
-      --line: #2b3445;
+      --accent-2: #4fd1e8;
+      --line: #232b3b;
       --warning: #ffd479;
-      --width: 1160px;
-      --header-height: 70px;
-      --radius: 16px;
-      --shadow: 0 18px 55px rgb(0 0 0 / 24%);
+      --ok: #5eead4;
+      --width: 1180px;
+      --header-height: 68px;
+      --radius: 18px;
+      --shadow: 0 24px 70px rgb(0 0 0 / 35%);
+      --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+      --grid-line: rgb(255 255 255 / 3.5%);
     }
 
     html[data-theme="light"] {
       color-scheme: light;
-      --bg: #f5f6fa;
+      --bg: #f6f7fb;
       --surface: #ffffff;
-      --surface-alt: #edf0f6;
-      --text: #171923;
-      --muted: #545d6c;
-      --accent: #612ec1;
-      --line: #d7dce6;
+      --surface-alt: #eef0f6;
+      --text: #12141c;
+      --muted: #505968;
+      --accent: #5b27c4;
+      --accent-2: #0a7a8f;
+      --line: #dde1ea;
       --warning: #805500;
-      --shadow: 0 16px 44px rgb(29 35 50 / 9%);
+      --ok: #0f766e;
+      --shadow: 0 20px 50px rgb(29 35 50 / 10%);
+      --grid-line: rgb(18 20 28 / 4.5%);
     }
 
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
 
     html {
       scroll-behavior: smooth;
@@ -72,702 +78,362 @@
       color: var(--text);
       background-color: var(--bg);
       background-image:
-        radial-gradient(
-          ellipse at 12% 0%,
-          color-mix(in srgb, var(--accent) 12%, transparent),
-          transparent 34rem
-        );
-      font-family:
-        system-ui,
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        sans-serif;
+        radial-gradient(ellipse 60rem 32rem at 10% -5%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%),
+        radial-gradient(ellipse 45rem 28rem at 95% 8%, color-mix(in srgb, var(--accent-2) 12%, transparent), transparent 70%),
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: auto, auto, 56px 56px, 56px 56px;
+      background-attachment: scroll, scroll, scroll, scroll;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
       font-size: 16px;
       line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
 
-    a {
-      color: inherit;
-      text-underline-offset: 0.2em;
-    }
+    a { color: inherit; text-underline-offset: 0.2em; }
+    button, input, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    ::selection { color: var(--bg); background: var(--accent); }
 
-    button,
-    input,
-    select {
-      font: inherit;
-    }
+    .container { width: min(calc(100% - 40px), var(--width)); margin-inline: auto; }
 
-    button,
-    a {
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    :focus-visible {
-      outline: 3px solid var(--accent);
-      outline-offset: 3px;
-    }
-
-    ::selection {
-      color: var(--bg);
-      background: var(--accent);
-    }
-
-    .container {
-      width: min(calc(100% - 40px), var(--width));
-      margin-inline: auto;
+    .progress {
+      position: fixed; z-index: 30; top: 0; left: 0;
+      width: 100%; height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transform: scaleX(0); transform-origin: 0 50%;
     }
 
     .skip-link {
-      position: fixed;
-      z-index: 20;
-      top: 8px;
-      left: 8px;
-      padding: 10px 14px;
-      color: var(--bg);
-      background: var(--accent);
-      border-radius: 8px;
-      transform: translateY(-160%);
+      position: fixed; z-index: 40; top: 8px; left: 8px;
+      padding: 10px 14px; color: var(--bg); background: var(--accent);
+      border-radius: 8px; transform: translateY(-160%);
     }
+    .skip-link:focus { transform: translateY(0); }
 
-    .skip-link:focus {
-      transform: translateY(0);
-    }
-
+    /* Header */
     .site-header {
-      position: sticky;
-      z-index: 10;
-      top: 0;
-      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      position: sticky; z-index: 20; top: 0;
+      background: color-mix(in srgb, var(--bg) 78%, transparent);
       border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(14px);
+      backdrop-filter: blur(18px) saturate(140%);
     }
+    .header-inner { min-height: var(--header-height); display: flex; align-items: center; gap: 18px; }
+    .brand { color: var(--text); font-weight: 800; letter-spacing: -0.03em; text-decoration: none; white-space: nowrap; }
+    .brand-mark { margin-right: 8px; color: var(--accent); font-size: 1.25rem; }
 
-    .header-inner {
-      min-height: var(--header-height);
-      display: flex;
-      align-items: center;
-      gap: 18px;
-    }
-
-    .brand {
-      color: var(--text);
-      font-weight: 850;
-      letter-spacing: -0.03em;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    .brand-mark {
-      margin-right: 8px;
-      color: var(--accent);
-      font-size: 1.3rem;
-    }
-
-    .navigation {
-      display: flex;
-      gap: 4px;
-      margin-left: auto;
-    }
-
+    .navigation { display: flex; gap: 2px; margin-left: auto; }
     .navigation a {
-      padding: 9px 10px;
-      color: var(--muted);
-      border-radius: 9px;
-      font-size: 0.84rem;
-      text-decoration: none;
+      padding: 8px 11px; color: var(--muted); border-radius: 999px;
+      font-size: 0.85rem; text-decoration: none; transition: color .2s, background .2s;
     }
-
     .navigation a:hover,
-    .navigation a[aria-current="location"] {
-      color: var(--text);
-      background: var(--surface-alt);
-    }
+    .navigation a[aria-current="location"] { color: var(--text); background: var(--surface-alt); }
 
-    .header-actions {
-      display: flex;
-      gap: 8px;
+    .header-actions { display: flex; gap: 8px; }
+    .icon-button, .menu-button {
+      min-width: 42px; min-height: 42px; display: inline-grid; place-items: center;
+      padding: 8px 11px; color: var(--text); background: var(--surface);
+      border: 1px solid var(--line); border-radius: 12px; cursor: pointer;
+      transition: border-color .2s, transform .2s;
     }
+    .icon-button:hover, .menu-button:hover { border-color: var(--accent); }
+    .menu-button { display: none; }
 
-    .icon-button,
-    .menu-button {
-      min-width: 42px;
-      min-height: 42px;
-      display: inline-grid;
-      place-items: center;
-      padding: 8px 11px;
-      color: var(--text);
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      cursor: pointer;
-    }
-
-    .icon-button:hover,
-    .menu-button:hover {
-      border-color: var(--accent);
-    }
-
-    .menu-button {
-      display: none;
-    }
-
-    .hero {
-      padding: clamp(72px, 12vw, 144px) 0 90px;
-    }
-
+    /* Hero */
+    .hero { padding: clamp(64px, 11vw, 132px) 0 clamp(56px, 8vw, 96px); }
     .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.5fr) minmax(260px, 0.7fr);
-      align-items: center;
-      gap: clamp(32px, 7vw, 88px);
+      display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr);
+      align-items: center; gap: clamp(32px, 6vw, 80px);
     }
 
-    .eyebrow,
-    .section-kicker {
-      color: var(--accent);
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 10px;
+      margin: 0 0 22px; padding: 6px 14px 6px 10px;
+      color: var(--muted); background: var(--surface);
+      border: 1px solid var(--line); border-radius: 999px;
+      font-family: var(--mono); font-size: 0.76rem;
     }
-
-    .eyebrow {
-      margin: 0 0 18px;
+    .status-pill::before {
+      content: ""; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--ok); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 22%, transparent);
     }
 
     h1 {
-      margin: 0;
-      font-size: clamp(3rem, 8.5vw, 7rem);
-      line-height: 0.96;
-      letter-spacing: -0.075em;
+      margin: 0; font-size: clamp(2.9rem, 8vw, 6.6rem);
+      line-height: 0.95; letter-spacing: -0.07em;
     }
-
     h1 span {
-      display: block;
-      color: var(--accent);
+      display: block; color: transparent;
+      background: linear-gradient(100deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; background-clip: text;
     }
 
-    .hero-lead {
-      max-width: 700px;
-      margin: 26px 0 0;
-      color: var(--muted);
-      font-size: clamp(1.05rem, 2vw, 1.25rem);
-    }
+    .hero-lead { max-width: 640px; margin: 26px 0 0; color: var(--muted); font-size: clamp(1.05rem, 1.8vw, 1.22rem); }
+    .hero-lead strong { color: var(--text); font-weight: 650; }
 
-    .hero-lead strong {
-      color: var(--text);
-    }
-
-    .tag-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-      margin: 24px 0 0;
-      padding: 0;
-      list-style: none;
-    }
-
+    .tag-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 0; padding: 0; list-style: none; }
     .tag {
-      padding: 6px 10px;
-      color: var(--muted);
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      font-size: 0.78rem;
+      padding: 6px 12px; color: var(--muted); background: var(--surface);
+      border: 1px solid var(--line); border-radius: 999px; font-size: 0.78rem;
     }
+    .tag-accent { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); }
 
-    .tag-accent {
-      color: var(--accent);
-      border-color: color-mix(in srgb, var(--accent) 50%, var(--line));
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 30px;
-    }
-
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
     .button {
-      min-height: 44px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px 16px;
-      color: var(--text);
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-      transition:
-        transform 0.18s ease,
-        border-color 0.18s ease;
+      min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 18px; color: var(--text); background: var(--surface);
+      border: 1px solid var(--line); border-radius: 12px;
+      font-size: 0.9rem; font-weight: 650; text-decoration: none; cursor: pointer;
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
     }
-
-    .button:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
-
+    .button:hover { border-color: var(--accent); transform: translateY(-2px); }
     .button-primary {
-      color: #110b1b;
-      background: var(--accent);
-      border-color: var(--accent);
+      color: #0d0818; border-color: transparent;
+      background: linear-gradient(100deg, var(--accent), color-mix(in srgb, var(--accent) 55%, var(--accent-2)));
+      box-shadow: 0 10px 30px color-mix(in srgb, var(--accent) 30%, transparent);
     }
+    html[data-theme="light"] .button-primary { color: #fff; }
 
-    html[data-theme="light"] .button-primary {
-      color: #ffffff;
+    /* Terminal */
+    .terminal {
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+      border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden;
     }
-
-    .profile-card {
-      padding: 26px;
-      background:
-        linear-gradient(
-          145deg,
-          color-mix(in srgb, var(--accent) 13%, var(--surface)),
-          var(--surface) 70%
-        );
-      border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--line));
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
+    .terminal-bar {
+      display: flex; align-items: center; gap: 7px; padding: 12px 16px;
+      border-bottom: 1px solid var(--line); background: var(--surface-alt);
     }
+    .terminal-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+    .terminal-bar i:nth-child(1) { background: #ff6b6b; }
+    .terminal-bar i:nth-child(2) { background: #ffd479; }
+    .terminal-bar i:nth-child(3) { background: #5eead4; }
+    .terminal-bar span { margin-left: 8px; color: var(--muted); font-family: var(--mono); font-size: 0.74rem; }
+    .terminal-body { margin: 0; padding: 20px; font-family: var(--mono); font-size: 0.8rem; line-height: 1.9; }
+    .terminal-body .row { display: flex; justify-content: space-between; gap: 14px; border-bottom: 1px dashed var(--line); }
+    .terminal-body .row:last-child { border-bottom: 0; }
+    .terminal-body .k { color: var(--muted); }
+    .terminal-body .v { color: var(--text); text-align: right; }
+    .terminal-body .ok { color: var(--ok); }
+    .terminal-body .prompt { color: var(--accent); }
+    .cursor::after { content: "▍"; color: var(--accent); animation: blink 1.1s steps(2) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
 
-    .profile-card h2 {
-      margin: 0;
-      font-size: 1rem;
+    /* Stats */
+    .stats {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: clamp(40px, 6vw, 72px);
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      overflow: hidden;
     }
+    .stat { padding: 22px 24px; border-right: 1px solid var(--line); }
+    .stat:last-child { border-right: 0; }
+    .stat strong { display: block; font-size: clamp(1.7rem, 3vw, 2.3rem); letter-spacing: -0.05em; line-height: 1.1; }
+    .stat span { color: var(--muted); font-size: 0.82rem; }
 
-    .profile-card > p {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .profile-meta {
-      display: grid;
-      gap: 12px;
-      margin: 22px 0 0;
-    }
-
-    .profile-meta div {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--line);
-      font-size: 0.82rem;
-    }
-
-    .profile-meta dt {
-      color: var(--muted);
-    }
-
-    .profile-meta dd {
-      margin: 0;
-      font-weight: 700;
-      text-align: right;
-    }
-
+    /* Sections */
     main > section:not(.hero) {
-      padding: clamp(64px, 9vw, 104px) 0;
-      content-visibility: auto;
-      contain-intrinsic-size: auto 700px;
+      padding: clamp(64px, 9vw, 108px) 0;
+      content-visibility: auto; contain-intrinsic-size: auto 700px;
     }
-
     main > section:nth-of-type(even):not(.hero) {
-      background: color-mix(in srgb, var(--surface) 35%, transparent);
+      background: color-mix(in srgb, var(--surface) 38%, transparent);
       border-block: 1px solid var(--line);
     }
 
-    .section-heading {
-      max-width: 780px;
-      margin-bottom: 34px;
-    }
-
+    .section-heading { max-width: 780px; margin-bottom: 38px; }
     .section-kicker {
-      display: block;
-      margin-bottom: 10px;
+      display: block; margin-bottom: 12px; color: var(--accent);
+      font-family: var(--mono); font-size: 0.76rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
     }
-
     .section-heading h2 {
-      margin: 0;
-      font-size: clamp(1.9rem, 4vw, 3.2rem);
-      line-height: 1.12;
-      letter-spacing: -0.055em;
+      margin: 0; font-size: clamp(1.9rem, 4vw, 3.1rem);
+      line-height: 1.1; letter-spacing: -0.055em;
     }
+    .section-heading p { margin: 16px 0 0; color: var(--muted); }
 
-    .section-heading p {
-      margin: 16px 0 0;
-      color: var(--muted);
+    /* Cards with spotlight */
+    .spot {
+      position: relative; overflow: hidden;
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      transition: border-color .25s, transform .25s;
     }
-
-    .card-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+    .spot::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%),
+        color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%);
+      transition: opacity .3s;
     }
+    .spot:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+    .spot:hover::before { opacity: 1; }
+    .spot > * { position: relative; }
 
-    .card {
-      padding: 22px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-    }
-
-    .card h3 {
-      margin: 10px 0 8px;
-      font-size: 1rem;
-    }
-
-    .card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
+    .bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+    .card { padding: 26px; }
+    .bento .card:nth-child(1) { grid-column: span 3; }
+    .bento .card:nth-child(2) { grid-column: span 3; }
+    .bento .card:nth-child(3) { grid-column: span 6; }
     .card-symbol {
-      color: var(--accent);
-      font-size: 1.25rem;
+      width: 40px; height: 40px; display: grid; place-items: center;
+      color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+      border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+      border-radius: 12px; font-size: 1.15rem;
     }
+    .card h3 { margin: 16px 0 8px; font-size: 1.1rem; letter-spacing: -0.02em; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
 
+    /* Timeline */
     .method-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      counter-reset: method-step;
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px; counter-reset: step; position: relative;
     }
-
-    .method-step {
-      min-height: 145px;
-      padding: 20px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      counter-increment: method-step;
-    }
-
+    .method-step { padding: 24px; min-height: 170px; counter-increment: step; }
     .method-step::before {
-      color: var(--accent);
-      content: "0" counter(method-step);
-      font-size: 0.8rem;
-      font-weight: 800;
+      content: "0" counter(step); display: block; margin-bottom: 14px;
+      color: var(--accent); font-family: var(--mono); font-size: 0.8rem; font-weight: 700;
     }
-
-    .method-step h3 {
-      margin: 13px 0 7px;
-    }
-
-    .method-step p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
+    .method-step h3 { margin: 0 0 8px; font-size: 1.1rem; }
+    .method-step p { margin: 0; color: var(--muted); font-size: 0.88rem; }
 
     .notice {
-      margin-top: 18px;
-      padding: 15px 18px;
-      color: var(--muted);
+      margin-top: 22px; padding: 16px 20px; color: var(--muted);
       background: color-mix(in srgb, var(--warning) 8%, var(--surface));
-      border-left: 3px solid var(--warning);
-      border-radius: 0 10px 10px 0;
+      border: 1px solid color-mix(in srgb, var(--warning) 28%, var(--line));
+      border-left: 3px solid var(--warning); border-radius: 4px 12px 12px 4px;
       font-size: 0.88rem;
     }
+    .notice strong { color: var(--text); }
 
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: end;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .field {
-      display: grid;
-      gap: 6px;
-    }
-
-    .field label {
-      color: var(--muted);
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-
-    .field input,
-    .field select {
-      min-width: min(280px, 80vw);
-      min-height: 44px;
-      padding: 9px 12px;
-      color: var(--text);
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 9px;
-    }
-
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .project-card {
-      min-height: 180px;
-      display: flex;
-      flex-direction: column;
-      padding: 22px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-    }
-
-    .project-card[hidden] {
-      display: none;
-    }
-
-    .project-top {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .project-card h3 {
-      margin: 0;
-      font-size: 1.05rem;
-    }
-
-    .project-card p {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .project-status {
-      padding: 4px 9px;
-      color: var(--accent);
-      border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
-      border-radius: 999px;
-      font-size: 0.72rem;
-      white-space: nowrap;
-    }
-
-    .project-type {
-      margin-top: auto;
-      color: var(--muted);
-      font-size: 0.76rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .tool-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
+    /* Tools */
+    .tool-list { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
     .tool-list li {
-      padding: 9px 12px;
-      color: var(--muted);
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      font-size: 0.84rem;
+      padding: 10px 15px; color: var(--muted); background: var(--surface);
+      border: 1px solid var(--line); border-radius: 999px; font-size: 0.86rem;
+      transition: color .2s, border-color .2s, transform .2s;
     }
+    .tool-list li:hover { color: var(--text); border-color: var(--accent); transform: translateY(-2px); }
 
-    .proof-list {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
+    /* Projects */
+    .filters { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin-bottom: 22px; }
+    .field { display: grid; gap: 6px; }
+    .field label { color: var(--muted); font-size: 0.8rem; font-weight: 700; }
+    .field-search { position: relative; }
+    .field-search kbd {
+      position: absolute; right: 10px; bottom: 11px; padding: 1px 7px;
+      color: var(--muted); background: var(--surface-alt); border: 1px solid var(--line);
+      border-radius: 6px; font-family: var(--mono); font-size: 0.7rem; pointer-events: none;
     }
-
-    .proof-list li {
-      padding: 18px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
+    .field input, .field select {
+      min-width: min(300px, 80vw); min-height: 46px; padding: 9px 12px;
+      color: var(--text); background: var(--surface);
+      border: 1px solid var(--line); border-radius: 12px;
     }
+    .field input { padding-right: 56px; }
 
-    .proof-list strong,
-    .proof-list span {
-      display: block;
+    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .project-card { min-height: 190px; display: flex; flex-direction: column; padding: 26px; }
+    .project-card[hidden] { display: none; }
+    .project-top { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+    .project-card h3 { margin: 0; font-size: 1.15rem; letter-spacing: -0.02em; }
+    .project-card p { color: var(--muted); font-size: 0.92rem; }
+    .project-status {
+      padding: 4px 10px; color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--line));
+      border-radius: 999px; font-family: var(--mono); font-size: 0.7rem; white-space: nowrap;
     }
-
-    .proof-list span {
-      color: var(--muted);
-      font-size: 0.86rem;
+    .project-type {
+      margin-top: auto; color: var(--muted); font-family: var(--mono);
+      font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
     }
+    .empty {
+      display: none; padding: 28px; color: var(--muted); text-align: center;
+      border: 1px dashed var(--line); border-radius: var(--radius);
+    }
+    .empty.show { display: block; }
 
+    /* Proof */
+    .proof-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+    .proof-list li { padding: 24px; }
+    .proof-list strong, .proof-list span { display: block; }
+    .proof-list strong { margin-bottom: 6px; font-size: 1.02rem; }
+    .proof-list span { color: var(--muted); font-size: 0.9rem; }
+
+    /* Contact */
     .contact-panel {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      padding: 24px;
-      background: var(--surface);
-      border: 1px solid var(--line);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px;
+      padding: clamp(24px, 4vw, 40px);
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, var(--surface)), var(--surface) 65%);
+      border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--line));
       border-radius: var(--radius);
     }
+    .contact-panel p { max-width: 640px; margin: 0; color: var(--muted); }
 
-    .contact-panel p {
-      max-width: 680px;
-      margin: 0;
-      color: var(--muted);
-    }
-
-    .site-footer {
-      padding: 36px 0;
-      color: var(--muted);
-      border-top: 1px solid var(--line);
-      font-size: 0.85rem;
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 14px;
-    }
+    .site-footer { padding: 36px 0; color: var(--muted); border-top: 1px solid var(--line); font-size: 0.85rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
 
     .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
     }
 
+    /* Reveal (actif seulement si JS) */
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .js .reveal.in { opacity: 1; transform: none; }
+
     @media (max-width: 1000px) {
-      :root {
-        --header-height: 66px;
-      }
-
-      .menu-button {
-        display: inline-grid;
-      }
-
+      :root { --header-height: 64px; }
+      .menu-button { display: inline-grid; }
       .navigation {
-        position: absolute;
-        top: calc(var(--header-height) - 1px);
-        right: 20px;
-        left: 20px;
-        display: none;
-        padding: 10px;
-        background: var(--surface);
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        box-shadow: var(--shadow);
+        position: absolute; top: calc(var(--header-height) - 1px); right: 20px; left: 20px;
+        display: none; padding: 10px; background: var(--surface);
+        border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow);
       }
-
-      .navigation.open {
-        display: grid;
-      }
-
-      .navigation a {
-        padding: 12px;
-      }
-
-      .hero-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .profile-card {
-        max-width: 580px;
-      }
-
-      .method-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+      .navigation.open { display: grid; }
+      .navigation a { padding: 12px; border-radius: 10px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .terminal { max-width: 580px; }
+      .method-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stat:nth-child(2) { border-right: 0; }
+      .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
     }
 
     @media (max-width: 680px) {
-      .container {
-        width: min(calc(100% - 28px), var(--width));
-      }
-
-      .hero {
-        padding-top: 70px;
-      }
-
-      .card-grid,
-      .project-grid,
-      .proof-list {
-        grid-template-columns: 1fr;
-      }
-
-      .method-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .method-step {
-        min-height: 0;
-      }
-
-      .field,
-      .field input,
-      .field select {
-        width: 100%;
-      }
+      .container { width: min(calc(100% - 28px), var(--width)); }
+      .hero { padding-top: 56px; }
+      .bento, .project-grid, .proof-list, .method-grid { grid-template-columns: 1fr; }
+      .bento .card:nth-child(n) { grid-column: auto; }
+      .method-step { min-height: 0; }
+      .field, .field input, .field select { width: 100%; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
+      *, *::before, *::after {
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
       }
+      .js .reveal { opacity: 1; transform: none; }
     }
 
     @media print {
-      :root {
-        --bg: #ffffff;
-        --surface: #ffffff;
-        --text: #111111;
-        --muted: #444444;
-        --line: #bbbbbb;
-      }
-
-      body {
-        background: #ffffff;
-        font-size: 11pt;
-      }
-
-      .site-header,
-      .hero-actions,
-      .filters,
-      .back-to-top {
-        display: none !important;
-      }
-
-      main > section:not(.hero) {
-        padding: 24px 0;
-        content-visibility: visible;
-      }
-
-      .card,
-      .project-card,
-      .method-step,
-      .contact-panel {
-        break-inside: avoid;
-        box-shadow: none;
-      }
+      :root { --bg: #fff; --surface: #fff; --text: #111; --muted: #444; --line: #bbb; }
+      body { background: #fff; font-size: 11pt; }
+      .site-header, .hero-actions, .filters, .back-to-top, .progress, .terminal { display: none !important; }
+      main > section:not(.hero) { padding: 24px 0; content-visibility: visible; }
+      .js .reveal { opacity: 1; transform: none; }
+      .card, .project-card, .method-step, .contact-panel { break-inside: avoid; box-shadow: none; }
     }
   </style>
 </head>
 
 <body id="top">
+  <div class="progress" id="progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Aller au contenu</a>
 
   <header class="site-header">
@@ -777,31 +443,21 @@
       </a>
 
       <nav class="navigation" id="main-navigation" aria-label="Navigation principale">
-        <a href="#apropos">À propos</a>
-        <a href="#methode">Méthode</a>
-        <a href="#domaines">Domaines</a>
-        <a href="#projets">Projets</a>
-        <a href="#contact">Contact</a>
+        <a href="#identite">Identité</a>
+        <a href="#cycle">Cycle</a>
+        <a href="#arsenal">Arsenal</a>
+        <a href="#operations">Projets</a>
+        <a href="#validation">Validation</a>
+        <a href="#communications">Contact</a>
       </nav>
 
       <div class="header-actions">
-        <button
-          class="icon-button"
-          id="theme-toggle"
-          type="button"
-          aria-label="Activer le thème clair"
-          title="Changer de thème"
-        >
+        <button class="icon-button" id="theme-toggle" type="button"
+                aria-label="Activer le thème clair" title="Changer de thème">
           <span aria-hidden="true">◐</span>
         </button>
-        <button
-          class="menu-button"
-          id="menu-toggle"
-          type="button"
-          aria-controls="main-navigation"
-          aria-expanded="false"
-          aria-label="Ouvrir le menu"
-        >
+        <button class="menu-button" id="menu-toggle" type="button"
+                aria-controls="main-navigation" aria-expanded="false" aria-label="Ouvrir le menu">
           <span aria-hidden="true">☰</span>
         </button>
       </div>
@@ -809,65 +465,74 @@
   </header>
 
   <main id="main-content">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero-grid">
-        <div>
-          <p class="eyebrow">Portfolio · Sécurité des systèmes · Recherche</p>
-          <h1 id="hero-title">TheMadDoG<span>.tmdg</span></h1>
-          <p class="hero-lead">
-            <strong>Comprendre les systèmes. Réduire les risques.</strong><br>
-            Un portfolio dédié à la sécurité, à l’expérimentation en laboratoire et aux pratiques défensives vérifiables.
-          </p>
-          <ul class="tag-list" aria-label="Principes et domaines">
-            <li class="tag tag-accent">Autorisation d’abord</li>
-            <li class="tag">Recherche en laboratoire</li>
-            <li class="tag">Red Team encadrée</li>
-            <li class="tag">Défense & remédiation</li>
-          </ul>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#projets">Explorer les projets</a>
-            <a class="button" href="#methode">Voir la méthode</a>
+    <section class="hero" id="synthese" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <p class="status-pill">Portfolio · Sécurité des systèmes · Recherche</p>
+            <h1 id="hero-title">TheMadDoG<span>.tmdg</span></h1>
+            <p class="hero-lead">
+              <strong>Comprendre les systèmes. Réduire les risques.</strong><br>
+              Un portfolio dédié à la sécurité, à l’expérimentation en laboratoire et aux pratiques défensives vérifiables.
+            </p>
+            <ul class="tag-list" aria-label="Principes et domaines">
+              <li class="tag tag-accent">Autorisation d’abord</li>
+              <li class="tag">Recherche en laboratoire</li>
+              <li class="tag">Red Team encadrée</li>
+              <li class="tag">Défense &amp; remédiation</li>
+            </ul>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#operations">Explorer les projets <span aria-hidden="true">→</span></a>
+              <a class="button" href="#cycle">Voir la méthode</a>
+            </div>
           </div>
+
+          <aside class="terminal reveal" aria-label="Résumé de l’approche opérationnelle">
+            <div class="terminal-bar" aria-hidden="true">
+              <i></i><i></i><i></i><span>validate-first.sh</span>
+            </div>
+            <div class="terminal-body">
+              <div class="row"><span class="k">mandat</span><span class="v ok">explicite ✓</span></div>
+              <div class="row"><span class="k">périmètre</span><span class="v">défini &amp; autorisé</span></div>
+              <div class="row"><span class="k">environnement</span><span class="v">laboratoire / mandat</span></div>
+              <div class="row"><span class="k">priorité</span><span class="v">impact minimal</span></div>
+              <div class="row"><span class="k">livrable</span><span class="v">preuves &amp; reco.</span></div>
+              <div class="row"><span class="prompt">$</span><span class="v cursor">en attente de clarification</span></div>
+            </div>
+          </aside>
         </div>
 
-        <aside class="profile-card" aria-label="Résumé du portfolio">
-          <h2>Approche opérationnelle</h2>
-          <p>
-            Chaque activité commence par un mandat explicite et se termine par des constats documentés,
-            des limites et des pistes de remédiation.
-          </p>
-          <dl class="profile-meta">
-            <div><dt>Périmètre</dt><dd>Défini & autorisé</dd></div>
-            <div><dt>Environnement</dt><dd>Laboratoire / mandat</dd></div>
-            <div><dt>Priorité</dt><dd>Impact minimal</dd></div>
-            <div><dt>Livrable</dt><dd>Preuves & recommandations</dd></div>
-          </dl>
-        </aside>
+        <div class="stats reveal" aria-label="Chiffres clés du portfolio">
+          <div class="stat"><strong>5</strong><span>projets au registre</span></div>
+          <div class="stat"><strong>4</strong><span>étapes du cycle</span></div>
+          <div class="stat"><strong>10</strong><span>axes de pratique</span></div>
+          <div class="stat"><strong>1.4</strong><span>version stable</span></div>
+        </div>
       </div>
     </section>
 
-    <section id="apropos" aria-labelledby="about-title">
+    <section id="identite" aria-labelledby="about-title">
       <div class="container">
-        <div class="section-heading">
-          <span class="section-kicker">01 / Présentation</span>
+        <div class="section-heading reveal">
+          <span class="section-kicker">01 / Identité</span>
           <h2 id="about-title">La sécurité, de l’analyse à l’amélioration</h2>
           <p>
             Ce portfolio présente des axes de pratique et des projets. Les statuts affichés sont déclaratifs :
             ils ne constituent pas une validation indépendante ni une preuve de certification ou d’habilitation.
           </p>
         </div>
-        <div class="card-grid">
-          <article class="card">
+        <div class="bento">
+          <article class="card spot reveal">
             <span class="card-symbol" aria-hidden="true">⌕</span>
             <h3>Évaluer avec méthode</h3>
             <p>Examiner des systèmes dans un cadre défini, proportionné et approuvé au préalable.</p>
           </article>
-          <article class="card">
+          <article class="card spot reveal">
             <span class="card-symbol" aria-hidden="true">⌘</span>
             <h3>Apprendre en laboratoire</h3>
             <p>Documenter des expérimentations isolées, des limites techniques et des résultats reproductibles.</p>
           </article>
-          <article class="card">
+          <article class="card spot reveal">
             <span class="card-symbol" aria-hidden="true">◇</span>
             <h3>Renforcer la défense</h3>
             <p>Transformer les constats en recommandations priorisées, utiles aux équipes responsables.</p>
@@ -876,10 +541,10 @@
       </div>
     </section>
 
-    <section id="methode" aria-labelledby="method-title">
+    <section id="cycle" aria-labelledby="method-title">
       <div class="container">
-        <div class="section-heading">
-          <span class="section-kicker">02 / Garde-fous</span>
+        <div class="section-heading reveal">
+          <span class="section-kicker">02 / Cycle de travail</span>
           <h2 id="method-title">Un cycle validate-first</h2>
           <p>
             Aucune vérification active ne commence sans autorisation explicite, périmètre documenté
@@ -887,24 +552,24 @@
           </p>
         </div>
         <div class="method-grid">
-          <article class="method-step">
+          <article class="method-step spot reveal">
             <h3>Cadrer</h3>
             <p>Confirmer mandat, cibles, exclusions, calendrier et contacts d’escalade.</p>
           </article>
-          <article class="method-step">
+          <article class="method-step spot reveal">
             <h3>Observer</h3>
             <p>Choisir des actions proportionnées au besoin et à l’environnement autorisé.</p>
           </article>
-          <article class="method-step">
+          <article class="method-step spot reveal">
             <h3>Valider</h3>
             <p>Effectuer uniquement les vérifications prévues, avec arrêt en cas d’impact inattendu.</p>
           </article>
-          <article class="method-step">
+          <article class="method-step spot reveal">
             <h3>Restituer</h3>
             <p>Fournir preuves minimales, limites, risques et recommandations de remédiation.</p>
           </article>
         </div>
-        <p class="notice">
+        <p class="notice reveal">
           <strong>Règle d’arrêt :</strong> si l’autorisation, le périmètre ou les règles ne sont pas clairs,
           l’activité est suspendue jusqu’à clarification. Aucun contenu de ce site n’autorise l’intervention
           sur un système tiers.
@@ -912,23 +577,23 @@
       </div>
     </section>
 
-    <section id="domaines" aria-labelledby="domains-title">
+    <section id="arsenal" aria-labelledby="domains-title">
       <div class="container">
-        <div class="section-heading">
-          <span class="section-kicker">03 / Domaines</span>
-          <h2 id="domains-title">Axes de pratique & environnements</h2>
+        <div class="section-heading reveal">
+          <span class="section-kicker">03 / Arsenal</span>
+          <h2 id="domains-title">Axes de pratique &amp; environnements</h2>
           <p>
             Ces catégories décrivent les thèmes du portfolio ; elles ne constituent ni une autorisation
             d’intervention ni une preuve d’expérience certifiée.
           </p>
         </div>
-        <ul class="tool-list">
+        <ul class="tool-list reveal">
           <li>Sécurité applicative</li>
-          <li>Réseaux & systèmes</li>
+          <li>Réseaux &amp; systèmes</li>
           <li>Analyse binaire</li>
-          <li>Cloud & conteneurs</li>
-          <li>Mobile & IoT</li>
-          <li>Détection & télémétrie</li>
+          <li>Cloud &amp; conteneurs</li>
+          <li>Mobile &amp; IoT</li>
+          <li>Détection &amp; télémétrie</li>
           <li>Threat Intelligence</li>
           <li>Architecture défensive</li>
           <li>Environnements de formation</li>
@@ -937,10 +602,10 @@
       </div>
     </section>
 
-    <section id="projets" aria-labelledby="projects-title">
+    <section id="operations" aria-labelledby="projects-title">
       <div class="container">
-        <div class="section-heading">
-          <span class="section-kicker">04 / Registre</span>
+        <div class="section-heading reveal">
+          <span class="section-kicker">04 / Registre des projets</span>
           <h2 id="projects-title">Projets</h2>
           <p>
             Recherche, formation et outillage présentés selon leur orientation. Les statuts sont déclaratifs
@@ -949,14 +614,10 @@
         </div>
 
         <div class="filters" role="search">
-          <div class="field">
+          <div class="field field-search">
             <label for="project-search">Rechercher un projet</label>
-            <input
-              id="project-search"
-              type="search"
-              placeholder="Nom ou orientation…"
-              autocomplete="off"
-            >
+            <input id="project-search" type="search" placeholder="Nom ou orientation…" autocomplete="off">
+            <kbd aria-hidden="true" id="kbd-hint">Ctrl K</kbd>
           </div>
           <div class="field">
             <label for="project-status">Filtrer par statut</label>
@@ -975,11 +636,8 @@
         <p class="sr-only" id="project-count" aria-live="polite"></p>
 
         <div class="project-grid">
-          <article
-            class="project-card"
-            data-status="active"
-            data-search="shadowstrike framework laboratoire red team"
-          >
+          <article class="project-card spot reveal" data-status="active"
+                   data-search="shadowstrike framework laboratoire red team">
             <div class="project-top">
               <h3>ShadowStrike</h3>
               <span class="project-status">Actif*</span>
@@ -988,11 +646,8 @@
             <span class="project-type">Laboratoire</span>
           </article>
 
-          <article
-            class="project-card"
-            data-status="research"
-            data-search="zeroday lab recherche vulnérabilités environnement dédié"
-          >
+          <article class="project-card spot reveal" data-status="research"
+                   data-search="zeroday lab recherche vulnérabilités environnement dédié">
             <div class="project-top">
               <h3>ZeroDay-Lab</h3>
               <span class="project-status">Research*</span>
@@ -1001,11 +656,8 @@
             <span class="project-type">Recherche</span>
           </article>
 
-          <article
-            class="project-card"
-            data-status="progress"
-            data-search="ctf mastermind formation défis compétition"
-          >
+          <article class="project-card spot reveal" data-status="progress"
+                   data-search="ctf mastermind formation défis compétition">
             <div class="project-top">
               <h3>CTF-Mastermind</h3>
               <span class="project-status">En cours*</span>
@@ -1014,11 +666,8 @@
             <span class="project-type">Formation</span>
           </article>
 
-          <article
-            class="project-card"
-            data-status="beta"
-            data-search="reconx inventaire automatisation autorisé"
-          >
+          <article class="project-card spot reveal" data-status="beta"
+                   data-search="reconx inventaire automatisation autorisé">
             <div class="project-top">
               <h3>ReconX</h3>
               <span class="project-status">Bêta*</span>
@@ -1027,11 +676,8 @@
             <span class="project-type">Automatisation</span>
           </article>
 
-          <article
-            class="project-card"
-            data-status="stable"
-            data-search="smartcontract sentinel audit blockchain contrats intelligents"
-          >
+          <article class="project-card spot reveal" data-status="stable"
+                   data-search="smartcontract sentinel audit blockchain contrats intelligents">
             <div class="project-top">
               <h3>SmartContract-Sentinel</h3>
               <span class="project-status">Stable*</span>
@@ -1041,39 +687,41 @@
           </article>
         </div>
 
+        <p class="empty" id="empty-state">Aucun projet ne correspond à ces critères.</p>
+
         <p class="notice">
           * Statuts déclaratifs repris du portfolio ; consulter les dépôts et livrables liés pour vérifier l’état actuel.
         </p>
       </div>
     </section>
 
-    <section id="preuves" aria-labelledby="proof-title">
+    <section id="validation" aria-labelledby="proof-title">
       <div class="container">
-        <div class="section-heading">
-          <span class="section-kicker">05 / Qualité</span>
+        <div class="section-heading reveal">
+          <span class="section-kicker">05 / Validation</span>
           <h2 id="proof-title">Des résultats vérifiables</h2>
           <p>Un livrable utile précise ce qui a été fait, ce qui ne l’a pas été et ce qui doit être corrigé.</p>
         </div>
         <ul class="proof-list">
-          <li>
-            <strong>Contexte & autorisation</strong>
+          <li class="spot reveal">
+            <strong>Contexte &amp; autorisation</strong>
             <span>Mandat, périmètre et exclusions consignés.</span>
           </li>
-          <li>
+          <li class="spot reveal">
             <strong>Éléments minimaux</strong>
             <span>Preuves nécessaires, sans collecte excessive de données.</span>
           </li>
-          <li>
-            <strong>Remédiation & suivi</strong>
+          <li class="spot reveal">
+            <strong>Remédiation &amp; suivi</strong>
             <span>Priorités, limites et validation de correction.</span>
           </li>
         </ul>
       </div>
     </section>
 
-    <section id="contact" aria-labelledby="contact-title">
+    <section id="communications" aria-labelledby="contact-title">
       <div class="container">
-        <div class="section-heading">
+        <div class="section-heading reveal">
           <span class="section-kicker">06 / Collaboration</span>
           <h2 id="contact-title">Parlons d’un cadre clair</h2>
           <p>
@@ -1081,17 +729,14 @@
             et les règles de divulgation. Ne transmettez pas de secrets ni de données sensibles via un canal public.
           </p>
         </div>
-        <div class="contact-panel">
+        <div class="contact-panel reveal">
           <p>
             Les échanges et validations doivent précéder toute activité technique.
             Le dépôt GitHub permet de consulter les informations publiques du projet.
           </p>
-          <a
-            class="button button-primary"
-            href="https://github.com/teremuhamblin/TheMadDoG.tmdg"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a class="button button-primary"
+             href="https://github.com/teremuhamblin/TheMadDoG.tmdg"
+             target="_blank" rel="noopener noreferrer">
             Voir le dépôt GitHub <span aria-hidden="true">↗</span>
           </a>
         </div>
@@ -1101,7 +746,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>© <span id="current-year">2026</span> TheMadDoG.tmdg · Portfolio de sécurité</span>
+      <span>© <span id="current-year">2026</span> TheMadDoG.tmdg · Portfolio de sécurité · v1.4</span>
       <a class="back-to-top" href="#top">Retour en haut ↑</a>
     </div>
   </footer>
@@ -1111,6 +756,7 @@
       "use strict";
 
       const root = document.documentElement;
+      const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
       const themeButton = document.getElementById("theme-toggle");
       const menuButton = document.getElementById("menu-toggle");
       const navigation = document.getElementById("main-navigation");
@@ -1119,33 +765,26 @@
       const statusFilter = document.getElementById("project-status");
       const projectCards = [...document.querySelectorAll(".project-card")];
       const projectCount = document.getElementById("project-count");
+      const emptyState = document.getElementById("empty-state");
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
 
       const normalize = (value) =>
-        value
-          .toLocaleLowerCase("fr")
-          .normalize("NFD")
-          .replace(/[\u0300-\u036f]/g, "");
+        value.toLocaleLowerCase("fr").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+      const syncTheme = (theme) => {
+        themeButton.setAttribute("aria-label", `Activer le thème ${theme === "dark" ? "clair" : "sombre"}`);
+        themeMeta.content = theme === "dark" ? "#07080d" : "#f6f7fb";
+      };
 
       const setTheme = (theme) => {
         root.dataset.theme = theme;
-        themeButton.setAttribute(
-          "aria-label",
-          `Activer le thème ${theme === "dark" ? "clair" : "sombre"}`
-        );
-
-        document.querySelector('meta[name="theme-color"]').content =
-          theme === "dark" ? "#090b10" : "#f5f6fa";
-
-        try {
-          localStorage.setItem("tmdg-theme", theme);
-        } catch {
-          // Le thème reste actif pour la session si le stockage est indisponible.
-        }
+        syncTheme(theme);
+        try { localStorage.setItem("tmdg-theme", theme); } catch { /* session seulement */ }
       };
 
-      themeButton.addEventListener("click", () => {
-        setTheme(root.dataset.theme === "dark" ? "light" : "dark");
-      });
+      syncTheme(root.dataset.theme);
+      themeButton.addEventListener("click", () =>
+        setTheme(root.dataset.theme === "dark" ? "light" : "dark"));
 
       const closeMenu = () => {
         navigation.classList.remove("open");
@@ -1154,111 +793,115 @@
       };
 
       menuButton.addEventListener("click", () => {
-        const isOpen = menuButton.getAttribute("aria-expanded") !== "true";
-
-        navigation.classList.toggle("open", isOpen);
-        menuButton.setAttribute("aria-expanded", String(isOpen));
-        menuButton.setAttribute(
-          "aria-label",
-          isOpen ? "Fermer le menu" : "Ouvrir le menu"
-        );
+        const open = menuButton.getAttribute("aria-expanded") !== "true";
+        navigation.classList.toggle("open", open);
+        menuButton.setAttribute("aria-expanded", String(open));
+        menuButton.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
       });
 
-      navLinks.forEach((link) => {
-        link.addEventListener("click", closeMenu);
-      });
+      navLinks.forEach((link) => link.addEventListener("click", closeMenu));
 
       document.addEventListener("click", (event) => {
-        if (
-          !navigation.contains(event.target) &&
-          !menuButton.contains(event.target)
-        ) {
-          closeMenu();
-        }
+        if (!navigation.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
       });
 
-      document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") {
-          closeMenu();
-        }
+      const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
+      document.getElementById("kbd-hint").textContent = isMac ? "⌘ K" : "Ctrl K";
 
-        if (
-          (event.ctrlKey || event.metaKey) &&
-          event.key.toLowerCase() === "k"
-        ) {
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeMenu();
+        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
           event.preventDefault();
-          document.getElementById("projets").scrollIntoView({
-            behavior: "smooth"
-          });
+          document.getElementById("operations")
+            .scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
           searchInput.focus({ preventScroll: true });
         }
       });
 
       const filterProjects = () => {
         const query = normalize(searchInput.value.trim());
-        const selectedStatus = statusFilter.value;
-        let visibleCount = 0;
+        const status = statusFilter.value;
+        let visible = 0;
 
         projectCards.forEach((card) => {
-          const searchableText = normalize(
-            `${card.dataset.search} ${card.textContent}`
-          );
-          const matchesQuery = searchableText.includes(query);
-          const matchesStatus =
-            selectedStatus === "all" ||
-            card.dataset.status === selectedStatus;
-          const isVisible = matchesQuery && matchesStatus;
-
-          card.hidden = !isVisible;
-
-          if (isVisible) {
-            visibleCount += 1;
-          }
+          const text = normalize(`${card.dataset.search} ${card.textContent}`);
+          const show = text.includes(query) && (status === "all" || card.dataset.status === status);
+          card.hidden = !show;
+          if (show) visible += 1;
         });
 
+        emptyState.classList.toggle("show", visible === 0);
         projectCount.textContent =
-          `${visibleCount} projet${visibleCount === 1 ? "" : "s"} affiché${visibleCount === 1 ? "" : "s"}.`;
+          `${visible} projet${visible === 1 ? "" : "s"} affiché${visible === 1 ? "" : "s"}.`;
       };
 
       searchInput.addEventListener("input", filterProjects);
       statusFilter.addEventListener("change", filterProjects);
-
       document.getElementById("clear-filters").addEventListener("click", () => {
         searchInput.value = "";
         statusFilter.value = "all";
         filterProjects();
         searchInput.focus();
       });
-
       filterProjects();
 
-      document.getElementById("current-year").textContent =
-        String(new Date().getFullYear());
+      document.getElementById("current-year").textContent = String(new Date().getFullYear());
 
-      if ("IntersectionObserver" in window) {
-        const sectionObserver = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (!entry.isIntersecting) {
-                return;
-              }
+      // Halo qui suit le curseur
+      document.querySelectorAll(".spot").forEach((el) => {
+        el.addEventListener("pointermove", (e) => {
+          const r = el.getBoundingClientRect();
+          el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+          el.style.setProperty("--my", `${e.clientY - r.top}px`);
+        });
+      });
 
-              navLinks.forEach((link) => {
-                if (link.hash === `#${entry.target.id}`) {
-                  link.setAttribute("aria-current", "location");
-                } else {
-                  link.removeAttribute("aria-current");
-                }
-              });
-            });
-          },
-          { rootMargin: "-30% 0px -60% 0px" }
-        );
-
-        document
-          .querySelectorAll("main section[id]")
-          .forEach((section) => sectionObserver.observe(section));
+      // Apparition progressive
+      const revealEls = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window && !reduceMotion) {
+        const revealObserver = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in");
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+        revealEls.forEach((el, i) => {
+          el.style.transitionDelay = `${(i % 4) * 60}ms`;
+          revealObserver.observe(el);
+        });
+      } else {
+        revealEls.forEach((el) => el.classList.add("in"));
       }
+
+      // Navigation active
+      const sections = [...document.querySelectorAll("main section[id]")];
+      if ("IntersectionObserver" in window) {
+        const spy = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            navLinks.forEach((link) => {
+              if (link.hash === `#${entry.target.id}`) link.setAttribute("aria-current", "location");
+              else link.removeAttribute("aria-current");
+            });
+          });
+        }, { rootMargin: "-30% 0px -60% 0px" });
+        sections.forEach((s) => spy.observe(s));
+      }
+
+      // Barre de progression
+      const progress = document.getElementById("progress");
+      let ticking = false;
+      const updateProgress = () => {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        progress.style.transform = `scaleX(${max > 0 ? Math.min(scrollY / max, 1) : 0})`;
+        ticking = false;
+      };
+      addEventListener("scroll", () => {
+        if (!ticking) { ticking = true; requestAnimationFrame(updateProgress); }
+      }, { passive: true });
+      updateProgress();
     })();
   </script>
 </body>
