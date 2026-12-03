@@ -5,18 +5,30 @@
 
 **Comprendre les systèmes. Réduire les risques. Rendre chaque résultat vérifiable.**
 
-[![Site web](https://img.shields.io/badge/SITE%20WEB-en%20ligne-9D00FF?style=for-the-badge)](https://teremuhamblin.github.io/README/)
-[![Périmètre](https://img.shields.io/badge/PÉRIMÈTRE-autorisé-7C3AED?style=for-the-badge)](#-principes-opérationnels)
-[![Approche](https://img.shields.io/badge/APPROCHE-validate--first-06B6D4?style=for-the-badge)](#-méthode)
-[![Docs](https://img.shields.io/badge/DOCUMENTATION-v1.3-111827?style=for-the-badge)](docs/README.md)
+---
 
-[🚀 Visiter le portfolio](https://teremuhamblin.github.io/README/) · [Voir l’architecture](docs/ARCHITECTURE.md) · [Guide de déploiement](docs/DEPLOIEMENT.md) · [Projets](docs/PROJETS.md)
+[![Site web](https://img.shields.io/badge/SITE%20WEB-en%20ligne-059669?style=for-the-badge)](https://teremuhamblin.github.io/TheMadDoG.tmdg/)
+[![Périmètre](https://img.shields.io/badge/PÉRIMÈTRE-autorisé-059669?style=for-the-badge)](#-principes-opérationnels)
+[![Approche](https://img.shields.io/badge/APPROCHE-validate--first-059669?style=for-the-badge)](#-méthode)
+[![Docs](https://img.shields.io/badge/DOCUMENTATION-v1.4-059669?style=for-the-badge)](docs/README.md)
+[![Version](https://img.shields.io/badge/VERSION-1.4%20stable-059669?style=for-the-badge)](CHANGELOG.md)
+
+---
+
+[🚀 Visiter le portfolio](https://teremuhamblin.github.io/TheMadDoG.tmdg/) · [Architecture](docs/ARCHITECTURE.md) · [Déploiement](docs/DEPLOIEMENT.md) · [Projets](docs/PROJETS.md) · [Feuille de route](docs/ROADMAP.md)
 
 </div>
 
-![Bannière abstraite du portfolio TheMadDoG.tmdg](assets/brand/banner.svg)
+![Bannière abstraite du portfolio TheMadDoG.tmdg, motif géométrique violet et cyan](assets/brand/banner.svg)
 
-> **À propos de ce dépôt :** `index.html` est l’interface web principale, autonome, responsive et construite avec HTML, CSS et JavaScript intégrés. Ce README sert de porte d’entrée, de résumé textuel accessible et d’index vers les ressources du projet.
+> **À propos de ce dépôt :** `index.html` est l’interface web principale : autonome, responsive, avec HTML, CSS et JavaScript intégrés. Ce README sert de porte d’entrée, de résumé textuel accessible et d’index des ressources du projet.
+
+## ◈ En bref
+
+- **Nature :** portfolio statique publié sur GitHub Pages, sans dépendance de build.
+- **Domaines :** sécurité applicative, émulation d’adversaire, threat intelligence, architecture défensive.
+- **Cadre :** toute activité décrite suppose un mandat explicite et un périmètre borné.
+- **Version :** 1.4 stable. Voir le [journal des versions](CHANGELOG.md).
 
 ---
 
@@ -24,15 +36,15 @@
 
 | ID | Section du site | Ancre |
 |:--:|:--|:--|
-| `00` | Synthèse | [`#synthese`](https://teremuhamblin.github.io/README/#synthese) |
-| `01` | Identité | [`#identite`](https://teremuhamblin.github.io/README/#identite) |
-| `02` | Cycle de travail | [`#cycle`](https://teremuhamblin.github.io/README/#cycle) |
-| `03` | Arsenal | [`#arsenal`](https://teremuhamblin.github.io/README/#arsenal) |
-| `04` | Registre des projets | [`#operations`](https://teremuhamblin.github.io/README/#operations) |
-| `05` | Validation | [`#validation`](https://teremuhamblin.github.io/README/#validation) |
-| `06` | Collaboration | [`#communications`](https://teremuhamblin.github.io/README/#communications) |
+| `00` | Synthèse | [`#synthese`](https://teremuhamblin.github.io/TheMadDoG.tmdg/#synthese) |
+| `01` | Identité | [`#identite`](https://teremuhamblin.github.io/TheMadDoG.tmdg/#identite) |
+| `02` | Cycle de travail | [`#cycle`](https://teremuhamblin.github.io/TheMadDoG.tmdg/#cycle) |
+| `03` | Arsenal | [`#arsenal`](https://teremuhamblin.github.io/TheMadDoG.tmdg/#arsenal) |
+| `04` | Registre des projets | [`#operations`](https://teremuhamblin.github.io/TheMadDoG.tmdg/#operations) |
+| `05` | Validation | [`#validation`](https://teremuhamblin.github.io/TheMadDoG.tmdg/#validation) |
+| `06` | Collaboration | [`#communications`](https://teremuhamblin.github.io/TheMadDoG.tmdg/#communications) |
 
-> **Légende :** les ancres suivent les identifiants de section du site. Les statuts et exemples restent déclaratifs tant qu’ils ne sont pas corroborés par des preuves publiques autorisées. Les badges décoratifs ne constituent ni habilitation ni certification.
+> **Légende :** les ancres suivent les identifiants de section du site. Les statuts et exemples restent déclaratifs tant qu’ils ne sont pas corroborés par des preuves publiques autorisées. Les badges ne constituent ni habilitation ni certification.
 
 ---
 
@@ -42,7 +54,7 @@ Ce portfolio rassemble des axes de pratique en sécurité des systèmes, recherc
 
 > **Principe directeur :** travailler uniquement avec autorisation et transformer les constats en recommandations vérifiables.
 
-Le site propose un thème sombre et clair, une navigation adaptée aux petits écrans, des repères visuels et des animations discrètes. Les préférences et comportements du navigateur peuvent influer sur l’affichage.
+Le site propose un thème sombre et clair, une navigation adaptée aux petits écrans, des repères visuels et des animations discrètes. Les préférences du navigateur peuvent influer sur l’affichage.
 
 ## ◈ Principes opérationnels
 
@@ -75,13 +87,13 @@ flowchart LR
     H --> I[Suivi et clôture]
 ```
 
-> **Légende :** les losanges représentent les contrôles d’autorisation. Le chemin `Stop` signifie qu’aucun test ne continue sans clarification.
+> **Légende :** les losanges sont des contrôles d’autorisation. Le chemin `Stop` signifie qu’aucun test ne continue sans clarification.
 
 ## ◈ Domaines et outils
 
-Axes décrits par le portfolio : sécurité applicative, recherche en laboratoire, rétro-ingénierie, émulation d’adversaire, architecture défensive, renseignement sur les menaces, cloud, mobile et systèmes embarqués.
+**Axes :** sécurité applicative, recherche en laboratoire, rétro-ingénierie, émulation d’adversaire, architecture défensive, renseignement sur les menaces, cloud, mobile et systèmes embarqués.
 
-Les outils listés sur le site sont regroupés par usage : analyse réseau et inventaire autorisé, tests applicatifs, analyse binaire, télémétrie/détection et environnements de formation. Leur présence ne décrit pas une procédure d’exploitation.
+**Outils :** regroupés par usage (analyse réseau et inventaire autorisé, tests applicatifs, analyse binaire, télémétrie et détection, environnements de formation). Leur présence ne décrit pas une procédure d’exploitation.
 
 ## ◈ Registre des projets
 
@@ -93,11 +105,17 @@ Les outils listés sur le site sont regroupés par usage : analyse réseau et in
 | ReconX | Automatisation d’inventaire autorisé | Bêta |
 | SmartContract-Sentinel | Revue de contrats intelligents | Stable |
 
-> **Légende — statut :** ces états proviennent du contenu du site et ne sont pas une validation indépendante. Pour les fiches et les limites, consulter [l’index des projets](docs/PROJETS.md).
+> **Légende — statut :** ces états proviennent du contenu du site et ne sont pas une validation indépendante. Fiches et limites : [index des projets](docs/PROJETS.md).
 
 ## ◈ Accessibilité et expérience
 
-Le site inclut des éléments d’accessibilité tels qu’un lien d’accès direct au contenu, une navigation balisée, des états de focus visibles et la prise en compte de la préférence de réduction des animations. Ces éléments doivent être vérifiés au fil des changements, notamment au clavier et sur mobile.
+Le site propose un lien d’accès direct au contenu, une navigation balisée, des états de focus visibles et la prise en compte de la réduction des animations. Ces éléments sont à revérifier à chaque changement, notamment au clavier et sur mobile.
+
+## ◈ Contribuer et signaler
+
+- **Contribuer :** lisez le [guide de contribution](.github/CONTRIBUTING.md) avant d’ouvrir une pull request.
+- **Vulnérabilité ou fuite de données :** ne créez pas de ticket public. Suivez la [politique de sécurité](docs/SECURITE.md).
+- **Évolutions prévues :** consultez la [feuille de route](docs/ROADMAP.md).
 
 ## ◈ Documentation
 
@@ -107,8 +125,13 @@ Le site inclut des éléments d’accessibilité tels qu’un lien d’accès di
 - [Charte visuelle](docs/CHARTE_VISUELLE.md) — palette et règles de présentation.
 - [Politique de sécurité](docs/SECURITE.md) — confidentialité et divulgation.
 - [Feuille de route](docs/ROADMAP.md) — améliorations prévues.
-- [Contribution](CONTRIBUTING.md) — règles de modification.
-- [Structure du dépôt](structure.md) — arborescence et historique.
+- [Contribution](.github/CONTRIBUTING.md) — règles de modification.
+- [Journal des versions](CHANGELOG.md) — historique des publications.
+- [Structure du dépôt](docs/STRUCTURE.md) — arborescence et historique.
+
+## ◈ Licence
+
+Voir le fichier [LICENSE](LICENSE).
 
 <div align="center">
 
