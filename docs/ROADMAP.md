@@ -1,90 +1,90 @@
 # Feuille de route
 
-> Pistes d’évolution du portfolio, et non engagements de livraison. `index.html` est la page web principale ; les autres fichiers assurent sa documentation, son identité visuelle, son résumé accessible et sa maintenance GitHub.
+> Pistes d'évolution de **TheMadDoG.tmdg**. Chaque piste est conditionnelle: elle n'est lancée que si son critère de déclenchement est atteint. Les engagements de confidentialité de [SECURITE.md](SECURITE.md) priment sur toute amélioration.
 
-## Priorités — cohérence et fiabilité
+**Dernière mise à jour :** 2026-12-03
+**Prochaine réévaluation globale :** 2027-03-03 (trimestrielle)
 
-- [x] Page statique `index.html` à la racine.
-- [x] Interface responsive avec thème clair/sombre.
-- [x] Respect de la préférence de réduction des animations.
-- [x] Navigation adaptée aux petits écrans.
-- [x] Accessibilité de base : lien d’accès direct, navigation balisée et états de focus.
-- [x] Documentation d’architecture, de déploiement et des projets.
-- [x] Publication du guide de contribution.
-- [x] Publication de la politique de sécurité et de divulgation responsable.
-- [x] Documentation de la charte visuelle.
-- [x] Création du dossier `.github` avec modèles d’issues et de pull requests.
-- [x] Définition d’un workflow de vérification documentaire et d’analyse des secrets.
-- [x] Définition d’un workflow de déploiement GitHub Pages.
-- [ ] Vérifier et corriger toutes les URL de remplacement ou mal formées dans les appels à l’action.
-- [ ] Harmoniser les URLs du README, de `index.html` et de GitHub Pages.
-- [ ] Harmoniser les statuts du site, du `README.md` et des fiches projets.
-- [ ] Étayer les affirmations externes avec des références publiques autorisées.
-- [ ] Ajouter les identifiants GitHub Pages aux liens internes du README si nécessaire.
+## Statuts
 
-## Qualité et accessibilité
+| Statut | Signification |
+|:--|:--|
+| À évaluer | Idée identifiée, critère de déclenchement non atteint. |
+| Décidé | Critère atteint, travail planifié. |
+| En cours | Implémentation commencée. |
+| Terminé | Livré et documenté. |
+| Rejeté | Écarté, avec justification consignée. |
 
-- [x] Prévoir une navigation clavier dans l’interface principale.
-- [x] Prévoir des textes alternatifs pour les visuels informatifs.
-- [x] Définir des états visuels distincts pour les interactions et le focus.
-- [ ] Tester la navigation clavier sur toutes les pages et tous les composants.
-- [ ] Tester le site avec plusieurs lecteurs d’écran.
-- [ ] Vérifier les contrastes des thèmes clair et sombre.
-- [ ] Vérifier le comportement du site avec zoom 200 % et 400 %.
-- [ ] Contrôler le fonctionnement sans JavaScript.
-- [ ] Contrôler le fonctionnement si le stockage local est indisponible.
-- [ ] Vérifier les ancres et liens sur mobile et ordinateur.
-- [ ] Vérifier l’ordre de lecture des éléments avec les technologies d’assistance.
-- [ ] Ajouter des études de cas expurgées uniquement si leur publication est autorisée.
+## Vue d'ensemble
 
-## Sécurité et divulgation
+| # | Piste | Priorité | Statut | Responsable | Réévaluation |
+|:--:|:--|:--:|:--|:--|:--|
+| 1 | Test visuel léger (thèmes clair et sombre) | 1 | À évaluer | @teremuhamblin | 2027-03-03 |
+| 2 | Aperçus automatisés des pull requests | 2 | À évaluer | @teremuhamblin | 2027-03-03 |
+| 3 | Automatisations de vérification documentaire | 3 | À évaluer | @teremuhamblin | 2027-03-03 |
+| 4 | Extraction CSS/JavaScript | 4 | À évaluer | @teremuhamblin | 2027-06-03 |
+| 5 | Archive expurgée de rapports ou validations | 5 | À évaluer | @teremuhamblin | 2027-06-03 |
+| 6 | Traduction | 6 | À évaluer | @teremuhamblin | 2027-06-03 |
 
-- [x] Définir les principes d’autorisation préalable et de périmètre borné.
-- [x] Interdire la publication de secrets et données sensibles dans le dépôt.
-- [x] Documenter les règles de divulgation responsable.
-- [x] Ajouter un modèle GitHub pour les signalements de sécurité.
-- [x] Ajouter une vérification automatisée des secrets courants dans les contributions.
-- [ ] Activer les Dependabot alerts et les mises à jour de sécurité.
-- [ ] Activer les protections contre les secrets dans les paramètres du dépôt.
-- [ ] Configurer un ruleset obligatoire pour la branche `main`.
-- [ ] Vérifier les résultats du workflow Pages avant activation définitive.
-- [ ] Définir une procédure pour les données sensibles qui ne peuvent pas être publiées.
+## Détail des pistes
 
-## GitHub Pages et automatisation
+### 1. Test visuel léger (thèmes clair et sombre)
 
-- [x] Définir une architecture autonome dans `index.html`.
-- [x] Ajouter un workflow de publication GitHub Pages.
-- [x] Ajouter un workflow de contrôle documentaire.
-- [x] Ajouter un workflow de revue des dépendances.
-- [x] Ajouter Dependabot pour les actions GitHub.
-- [ ] Configurer `main` comme branche de publication dans GitHub Pages.
-- [ ] Sélectionner **GitHub Actions** comme source de déploiement.
-- [ ] Activer HTTPS sur GitHub Pages.
-- [ ] Vérifier le domaine final du portfolio après déploiement.
-- [ ] Ajouter une vérification des liens internes dans le workflow de qualité.
-- [ ] Ajouter une vérification des ancres HTML dans le workflow de qualité.
-- [ ] Ajouter une vérification Markdown et HTML lorsque des critères stables auront été définis.
+- **Objectif :** détecter les régressions d'affichage entre les thèmes clair et sombre.
+- **Critère de déclenchement :** une régression visuelle a été constatée, ou `index.html` a reçu 3 modifications de style ou plus en un trimestre.
+- **Action prévue :** Playwright sur `index.html`, avec `colorScheme` clair puis sombre, `reducedMotion: 'reduce'`, 2 à 4 captures (bureau et mobile). Exécution manuelle d'abord, puis GitHub Actions.
+- **Critère d'abandon :** faux positifs fréquents ou maintenance supérieure au bénéfice.
+- **Statut :** À évaluer
 
-## Contribution et maintenance
+### 2. Aperçus automatisés des pull requests
 
-- [x] Rédiger les règles de contribution.
-- [x] Ajouter un modèle de pull request.
-- [x] Ajouter des modèles d’issues pour les bugs, propositions et signalements.
-- [x] Ajouter des labels orientés documentation, accessibilité, sécurité et maintenance.
-- [x] Définir des règles d’association automatique des modifications.
-- [ ] Attribuer des mainteneurs supplémentaires uniquement si nécessaire.
-- [ ] Maintenir la cohérence entre `structure.md`, le README et l’arborescence réelle.
-- [ ] Relire les documents après chaque évolution structurante du portfolio.
+- **Objectif :** relire le rendu d'une PR sans la cloner.
+- **Critère de déclenchement :** au moins 3 PR par trimestre modifient `index.html`, ou il y a des contributeurs externes.
+- **Action prévue :** workflow GitHub Actions publiant un artefact; service d'aperçu externe seulement si l'artefact est insuffisant.
+- **Contrainte :** aucun secret ni donnée sensible exposé dans les aperçus.
+- **Statut :** À évaluer
 
-## Améliorations futures
+### 3. Automatisations de vérification documentaire
 
-- [ ] Envisager l’extraction CSS/JavaScript seulement si cela simplifie réellement la maintenance.
-- [ ] Ajouter des automatisations de vérification documentaire après définition de critères stables.
-- [ ] Ajouter une traduction uniquement si elle peut être tenue à jour.
-- [ ] Évaluer l’ajout d’aperçus automatisés pour les pull requests.
-- [ ] Évaluer un test visuel automatisé léger pour les thèmes clair et sombre.
-- [ ] Ajouter une archive expurgée de rapports ou validations seulement si elle respecte les règles de confidentialité.
+- **Objectif :** garder la documentation cohérente.
+- **Critère de déclenchement :** critères de vérification stables et écrits (liens, arborescence, version).
+- **Action prévue :** contrôle des liens Markdown cassés, cohérence entre `structure.md` et l'arborescence réelle, cohérence du numéro de version de la documentation (badge v1.3).
+- **Critère d'abandon :** contrôles trop bruyants ou régulièrement ignorés.
+- **Statut :** À évaluer
 
-## Règle de priorité
+### 4. Extraction CSS/JavaScript
 
-La sécurité, l’accès autorisé, l’accessibilité, la cohérence et la vérifiabilité passent avant les effets visuels. Ne jamais inventer des preuves ou publier des détails confidentiels pour remplir une section.
+- **Objectif :** simplifier la maintenance de `index.html`.
+- **Critère de déclenchement :** `index.html` dépasse environ 1500 lignes, ou les conflits de fusion deviennent fréquents.
+- **Compromis :** le fichier autonome est un avantage de portabilité; l'extraction ne se fait que si elle simplifie réellement la maintenance.
+- **Impact documentaire :** mettre à jour `ARCHITECTURE.md`, `structure.md` et `README.md`.
+- **Statut :** À évaluer
+
+### 5. Archive expurgée de rapports ou validations
+
+- **Objectif :** montrer des exemples de livrables sans risque.
+- **Critère de déclenchement :** une liste de contrôle d'expurgation validée et conforme à [SECURITE.md](SECURITE.md).
+- **Garde-fous :** aucune donnée client, adresse IP, identifiant ni preuve brute; accord écrit de la partie concernée; relecture avant toute publication.
+- **Critère d'abandon :** impossibilité de garantir l'anonymisation.
+- **Statut :** À évaluer
+
+### 6. Traduction
+
+- **Objectif :** élargir l'audience.
+- **Critère de déclenchement :** un plan de mise à jour est défini et un responsable identifié.
+- **Périmètre minimal :** `README.md` et page d'accueil, avec mention de la date de dernière synchronisation.
+- **Critère d'abandon :** version traduite en retard de plus d'un trimestre.
+- **Statut :** À évaluer
+
+## Journal des décisions
+
+| Date | Piste | Décision | Justification |
+|:--|:--|:--|:--|
+| 2026-12-03 | Toutes | Création de la feuille de route | Format avec critères de déclenchement mesurables. |
+
+## Règles de maintenance
+
+- Réévaluer chaque piste à sa date prévue et mettre à jour le statut.
+- Consigner toute décision, y compris les rejets, dans le journal.
+- Ne pas lancer une piste dont le critère de déclenchement n'est pas atteint.
+- Mettre à jour `structure.md` et le badge de version de la documentation après chaque changement notable.
