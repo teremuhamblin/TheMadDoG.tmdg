@@ -1,10 +1,19 @@
-# Identité TheMadDoG.tmdg
+# Identité visuelle TheMadDoG.tmdg — v1.5
 
-Illustrations vectorielles originales et autonomes utilisées pour habiller le portfolio et sa documentation.
+Visuels SVG originaux, autonomes et accessibles du portfolio 2026 : bouclier, orbites et réseau défensif en cyan, violet et vert sur bleu nuit, déclinés pour les thèmes sombre et clair.
 
-- [`banner.svg`](banner.svg) — bannière décorative large.
-- [`mark.svg`](mark.svg) — marque compacte.
-- [Charte visuelle](../../docs/CHARTE_VISUELLE.md) — palettes complémentaires et règles d’usage.
-- [Site web](https://teremuhamblin.github.io/README/) — interface principale.
+![Bannière v1.5](banner.svg)
 
-La page web racine `index.html` utilise une palette violet/noir distincte, précisée dans la charte. Les images du dossier brand en sont une déclinaison visuelle complémentaire. Ces illustrations ne représentent pas une accréditation, un outil opérationnel ou une affiliation à une organisation tierce.
+| Fichier | Usage |
+|---|---|
+| [banner.svg](banner.svg) | Bannière 1200 × 630, README, hero, partage social |
+| [logo.svg](logo.svg) | Logo principal, navigation et README |
+| [mark.svg](mark.svg) | Marque compacte |
+| [favicon.svg](favicon.svg) | Icône du navigateur |
+| [hero-orbit.svg](hero-orbit.svg) | Orbite WebERA / BLUETeam / REDTeam du hero |
+
+Icônes projets : [WebERA](../icons/webera.svg) · [BLUETeam](../icons/blueteam.svg) · [REDTeam](../icons/redteam.svg)
+
+Schéma : [architecture.svg](../diagrams/architecture.svg)
+
+Règles complètes : [charte visuelle](../../docs/CHARTE_VISUELLE.md). Site : https://teremuhamblin.github.io/TheMadDoG.tmdg/
