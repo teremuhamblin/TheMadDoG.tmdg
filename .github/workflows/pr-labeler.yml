@@ -1,7 +1,7 @@
 name: Étiquetage des pull requests
 
 on:
-  pull_request_target:
+  pull_request:
     types:
       - opened
       - synchronize
@@ -15,7 +15,7 @@ permissions:
 jobs:
   label:
     name: Étiqueter selon les chemins modifiés
-    if: github.event_name == 'pull_request_target'
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
