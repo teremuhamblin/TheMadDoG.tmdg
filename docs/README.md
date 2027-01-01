@@ -1,53 +1,50 @@
-# Documentation du dépôt
+# Documentation — TheMadDoG.tmdg v1.5
 
-> **Version :** 1.3  
-> **Rôle :** guide de lecture, de contribution et de publication du portfolio TheMadDoG.tmdg.
+> README court en surface, documentation complète ici. Contenu **autorisé et défensif uniquement**.
 
-## Objectif
+![Architecture v1.5 : dépôt, contrôles, sécurité et GitHub Pages](../assets/diagrams/architecture.svg)
 
-Le dépôt contient une page web statique autonome (`index.html`), un README de présentation, des illustrations vectorielles et une documentation Markdown. Le site constitue la source visuelle principale ; le README en constitue l’entrée accessible et synthétique.
+## Guides
 
-## Navigation
+| Guide | Contenu |
+|---|---|
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Composants, flux Mermaid, thèmes, responsive |
+| [PROJETS.md](PROJETS.md) | WebERA, BLUETeam, REDTeam et boucle de défense |
+| [SECURITE.md](SECURITE.md) | Modèle défensif, CodeQL, Dependabot, secrets, 0 alerte |
+| [DEPLOIEMENT.md](DEPLOIEMENT.md) | GitHub Pages, workflows, badges, vérification en ligne |
+| [CHARTE_VISUELLE.md](CHARTE_VISUELLE.md) | Design 2026, SVG, sombre/clair, accessibilité |
+| [STRUCTURE.md](STRUCTURE.md) | Arborescence complète du dépôt |
+| [ROADMAP.md](ROADMAP.md) | Suite après v1.5 |
 
-- [`../index.html`](../index.html) — page web principale.
-- [`../README.md`](../README.md) — présentation et registre textuel.
-- [`ARCHITECTURE.md`](ARCHITECTURE.md) — structure et fonctionnalités.
-- [`DEPLOIEMENT.md`](DEPLOIEMENT.md) — publication GitHub Pages.
-- [`PROJETS.md`](PROJETS.md) — fiches des projets.
-- [`SECURITE.md`](SECURITE.md) — confidentialité et divulgation responsable.
-- [`CHARTE_VISUELLE.md`](CHARTE_VISUELLE.md) — palette et usages des visuels.
-- [`ROADMAP.md`](ROADMAP.md) — pistes d’évolution.
-- [`../CONTRIBUTING.md`](../CONTRIBUTING.md) — guide de contribution.
-- [`../structure.md`](../structure.md) — arborescence du dépôt.
+## Parcours de lecture
+
+```mermaid
+flowchart LR
+    A[README court] --> B[Site Pages v1.5]
+    B --> C{Projets}
+    C --> W[WebERA]
+    C --> BL[BLUETeam]
+    C --> R[REDTeam]
+    A --> D[Documentation complète]
+    D --> E[Architecture]
+    D --> F[Sécurité : 0 alerte]
+    D --> G[Déploiement vérifié]
+```
 
 ## Principes de publication
 
-1. **Autorisation et contexte :** décrire les exercices comme des travaux sur des environnements détenus, dédiés ou explicitement autorisés.
-2. **Données minimales :** ne jamais publier de secrets, identifiants, données personnelles, journaux bruts ou informations confidentielles.
-3. **Références vérifiables :** ajouter des liens publics uniquement lorsqu’ils sont autorisés et qu’ils étayent directement une affirmation.
-4. **Précision :** distinguer les projets en cours des résultats confirmés ; ne pas transformer un axe de pratique en réalisation vérifiée.
-5. **Orientation défensive :** privilégier les constats synthétiques, les limites, les mesures correctives et les effets sur la sécurité.
-6. **Divulgation responsable :** coordonner toute vulnérabilité avec les parties concernées et respecter les règles applicables.
+1. **Mandat explicite** : aucun périmètre implicite, aucune action non autorisée.
+2. **Données minimales** : jamais de secret, donnée personnelle ou journal brut.
+3. **Preuve** : faits, hypothèses et limites sont séparés ; chaque rouge est corrigé à sa cause exacte.
+4. **Défense d’abord** : détection, durcissement, réponse et remédiation priment.
+5. **Accessibilité** : sombre/clair, mobile, clavier, focus visible, animations réduites respectées.
 
-## Mettre à jour le portfolio
+## Vérification avant release
 
-- Synchroniser les ancres du README avec les `id` de section de `index.html`.
-- Mettre à jour simultanément les statuts du site, du README et des fiches projets.
-- Vérifier tous les liens d’action du site et supprimer les anciennes destinations.
-- Vérifier le rendu mobile, clavier, les thèmes et la réduction des animations.
-- Utiliser des exemples synthétiques ; ne pas intégrer de données réelles de client ou de cible.
-- Mettre à jour [`STRUCTURE.md`](STRUCTURE.md) lors de toute évolution de l’arborescence.
+- [ ] Workflows et badges verts sur `main`.
+- [ ] Security and quality : 0 alerte CodeQL, Dependabot et secret scanning.
+- [ ] Site Pages vérifié en ligne, thème sombre et clair, mobile et bureau.
+- [ ] Liens relatifs, Mermaid et SVG affichés dans GitHub.
+- [ ] Changelog, release Latest stable, wiki, discussion épinglée et Project à jour.
 
-## Contribuer
-
-Les corrections de contenu, d’accessibilité et de documentation peuvent être proposées par pull request. Les signalements sensibles doivent suivre [`SECURITE.md`](SECURITE.md) et ne doivent pas contenir de preuve active ou de données confidentielles.
-
-## Vérification avant publication
-
-- [ ] Aucun secret, jeton, mot de passe ou donnée personnelle n’est présent.
-- [ ] Les affirmations et références sont exactes et autorisées.
-- [ ] Les statuts du site, du README et des fiches projets sont cohérents.
-- [ ] Les liens, ancres et boutons du site ont des destinations réelles.
-- [ ] Le site reste lisible sur mobile et utilisable au clavier.
-- [ ] Le Markdown, le HTML et les blocs Mermaid sont correctement formés.
-- [ ] Les informations sensibles ont été expurgées conformément à [`SECURITE.md`](SECURITE.md).
+Retour au [README](../README.md) · [Site](https://teremuhamblin.github.io/TheMadDoG.tmdg/) · [Sécurité](../SECURITY.md) · [Contribution](../CONTRIBUTING.md)
