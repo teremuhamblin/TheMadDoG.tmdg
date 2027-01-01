@@ -1,32 +1,40 @@
-# Documentation — TheMadDoG.tmdg v1.5
+# Documentation — TheMadDoG.tmdg v1.6
 
 > README court en surface, documentation complète ici. Contenu **autorisé et défensif uniquement**.
 
-![Architecture v1.5 : dépôt, contrôles, sécurité et GitHub Pages](../assets/diagrams/architecture.svg)
+![Architecture v1.6 : dépôt, contrôles, sécurité et GitHub Pages](../assets/diagrams/architecture.svg)
+
+![Écosystème des six projets du registre](../assets/diagrams/ecosysteme.svg)
+
+![Cycle défensif en cinq étapes](../assets/diagrams/cycle.svg)
 
 ## Guides
 
 | Guide | Contenu |
-|---|---|
+| --- | --- |
+| [REGISTRE.md](REGISTRE.md) | Registre vivant : versions, statuts, cycle de mise à jour Mermaid |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Composants, flux Mermaid, thèmes, responsive |
 | [PROJETS.md](PROJETS.md) | WebERA, BLUETeam, REDTeam et boucle de défense |
 | [SECURITE.md](SECURITE.md) | Modèle défensif, CodeQL, Dependabot, secrets, 0 alerte |
 | [DEPLOIEMENT.md](DEPLOIEMENT.md) | GitHub Pages, workflows, badges, vérification en ligne |
 | [CHARTE_VISUELLE.md](CHARTE_VISUELLE.md) | Design 2026, SVG, sombre/clair, accessibilité |
 | [STRUCTURE.md](STRUCTURE.md) | Arborescence complète du dépôt |
-| [ROADMAP.md](ROADMAP.md) | Suite après v1.5 |
+| [ROADMAP.md](ROADMAP.md) | Suite après v1.6 |
 
 ## Parcours de lecture
 
 ```mermaid
 flowchart LR
-    A[README court] --> B[Site Pages v1.5]
-    B --> C{Projets}
-    C --> W[WebERA]
-    C --> BL[BLUETeam]
-    C --> R[REDTeam]
+    A[README FR / EN] --> B[Site Pages FR / EN v1.6]
+    B --> C[Registre vivant JSON]
+    C --> W[WebERA v3.1.0]
+    C --> BL[BLUETeam v1.1.0]
+    C --> R[REDTeam v1.1.0]
+    C --> Z[ZERO-TRUST v1.0.0]
+    C --> O[OsintFR v1.3]
+    C --> U[ProjectUFW v1.3.0]
     A --> D[Documentation complète]
-    D --> E[Architecture]
+    D --> E[Architecture SVG]
     D --> F[Sécurité : 0 alerte]
     D --> G[Déploiement vérifié]
 ```
@@ -35,16 +43,5 @@ flowchart LR
 
 1. **Mandat explicite** : aucun périmètre implicite, aucune action non autorisée.
 2. **Données minimales** : jamais de secret, donnée personnelle ou journal brut.
-3. **Preuve** : faits, hypothèses et limites sont séparés ; chaque rouge est corrigé à sa cause exacte.
-4. **Défense d’abord** : détection, durcissement, réponse et remédiation priment.
-5. **Accessibilité** : sombre/clair, mobile, clavier, focus visible, animations réduites respectées.
-
-## Vérification avant release
-
-- [ ] Workflows et badges verts sur `main`.
-- [ ] Security and quality : 0 alerte CodeQL, Dependabot et secret scanning.
-- [ ] Site Pages vérifié en ligne, thème sombre et clair, mobile et bureau.
-- [ ] Liens relatifs, Mermaid et SVG affichés dans GitHub.
-- [ ] Changelog, release Latest stable, wiki, discussion épinglée et Project à jour.
-
-Retour au [README](../README.md) · [Site](https://teremuhamblin.github.io/TheMadDoG.tmdg/) · [Sécurité](../SECURITY.md) · [Contribution](../CONTRIBUTING.md)
+3. **Preuve** : chaque affirmation renvoie à une page, un workflow ou une release vérifiable.
+4. **Registre honnête** : versions reprises des releases GitHub, jamais inventées.
