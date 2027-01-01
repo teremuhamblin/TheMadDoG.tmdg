@@ -1,66 +1,48 @@
-# Sécurité, confidentialité et divulgation
+# Sécurité — modèle défensif v1.5
 
-> **Version :** 1.3  
-> **Portée :** publications, contributions, projets et ressources de ce dépôt.
+> **Version :** 1.5 · **Portée :** portfolio, documentation, projets reliés et publications de ce dépôt.
+> Contenu **autorisé et défensif uniquement**.
 
 ## Principes
 
-Le contenu de ce dépôt présente un portfolio, des méthodes de travail et des ressources pédagogiques autorisées. Il ne constitue ni une autorisation d’accès, ni une habilitation opérationnelle, ni une permission d’utiliser une technique contre un système tiers.
-
-Toute activité décrite doit avoir un mandat explicite, un périmètre écrit, des exclusions identifiées et des règles d’arrêt adaptées.
+Toute activité décrite exige un mandat explicite, un périmètre écrit, des exclusions identifiées, une fenêtre d’exercice et des critères d’arrêt. Ce dépôt ne constitue ni une autorisation d’accès, ni une habilitation opérationnelle, ni une permission d’utiliser une technique contre un système tiers.
 
 ```mermaid
 flowchart TD
     A[Nouvelle activité ou publication] --> B{Autorisation explicite ?}
     B -- Non --> X[Ne pas poursuivre]
     B -- Oui --> C{Données sensibles ?}
-    C -- Oui --> D[Expurger · minimiser · restreindre]
-    C -- Non --> E[Revue technique et juridique]
+    C -- Oui --> D[Expurger, minimiser, restreindre]
+    C -- Non --> E[Revue technique]
     D --> E
-    E --> F{Risques résiduels acceptés ?}
-    F -- Non --> X
-    F -- Oui --> G[Publier ou remettre au bénéficiaire]
-
-    classDef gate fill:#7C3AED,stroke:#C4B5FD,color:#fff
-    classDef stop fill:#3F1D2E,stroke:#FB7185,color:#fff
-    classDef work fill:#111827,stroke:#475569,color:#F8FAFC
-    class B,C,F gate
-    class X stop
-    class A,D,E,G work
+    E --> F{Preuve suffisante ?}
+    F -- Non --> G[Valider ou retirer]
+    F -- Oui --> H[Publier avec limites écrites]
 ```
 
-### Attention
-```markdown
-- données interdites dans les contenus publics : mots de passe, jetons, clés privées ou secrets applicatifs,
-- identifiants authentifiants et paramètres sensibles,
-- informations personnelles non nécessaires,
-- adresses internes, topologies, horaires ou coordonnées confidentiels.
-Journaux bruts, captures intégrales ou preuves non expurgées,
-- informations permettant d’atteindre une victime ou un environnement sans autorisation,
-- exploits pleinement automatisés publiés sans mandat et règles de divulgation adaptés.
-Références à des clients, projets ou vulnérabilités sans preuve publique autorisée.
-```
+## Security and quality : objectif 0 alerte
 
-### Avant de publier
-- Vérifier que la publication est autorisée par toutes les parties concernées.
-- Identifier les données minimales nécessaires à la compréhension.
-- Expurger les preuves et remplacer les valeurs sensibles par des exemples anonymisés.
-- Vérifier les liens, résultats, commandes et affirmations.
-- Décrire les limites du travail et son périmètre.
-- Prévoir un canal privé pour toute donnée qui ne peut pas être publique.
-- Mettre en cohérence le README, index.html, les fiches projets et la documentation.
-- Gestion d’un signalement
+| Contrôle | État attendu | Action si rouge |
+|---|---|---|
+| CodeQL / code scanning | 0 alerte ouverte | Corriger le code à la cause, retester, ne pas ignorer sans justification |
+| Dependabot alerts | 0 alerte ouverte | Mettre à jour l’action ou la dépendance concernée |
+| Dependabot version updates | PR traitées | Fusionner après checks verts ou fermer avec motif |
+| Secret scanning | 0 secret ouvert | Révoquer, purger, vérifier l’historique, activer la push protection |
+| Workflows et badges | Verts sur `main` | Lire le journal, corriger la cause exacte, relancer |
 
-* *Toute personne qui découvre un problème de sécurité dans un projet doit* :
-```markdown
-- Ne pas publier de preuve active, payload ou donnée sensible dans une issue.
-- Utiliser le canal officiel du propriétaire concerné.
-- Décrire le contexte, les étapes minimales de reproduction et l’impact attendu.
-- Attendre les instructions de responsabilité et ne pas appliquer de preuve destructive.
-- Retirer toute information susceptible d’exposer davantage une cible ou ses utilisateurs.
-```
+Page de suivi : https://github.com/teremuhamblin/TheMadDoG.tmdg/security
 
-#### Ce dépôt ne fournit pas de canal d’urgence. Les personnes concernées doivent consulter les procédures du projet ou du propriétaire réel du système avant toute transmission sensible.
+## Données et confidentialité
 
-### Divulgation responsable
-#### Lorsqu’une vulnérabilité est confirmée, la publication doit être coordonnée avec les parties concernées. Une divulgation peut être différée pour permettre une remédiation.
+- Jamais de secret, jeton, mot de passe, donnée personnelle ou journal brut.
+- Captures expurgées, identifiants masqués, exemples synthétiques préférés.
+- Collecte minimale et proportionnée au mandat.
+- Le site ne pose aucun cookie et n’appelle aucun script tiers ; seul le thème choisi est mémorisé localement.
+
+## Signalement
+
+Suivez la [politique de sécurité](../SECURITY.md) : signalement privé GitHub, reproduction sûre, impact et niveau de confiance. Ne testez que des actifs vous appartenant ou couverts par un mandat écrit.
+
+## Hors périmètre
+
+Accès non autorisé, contournement de protections, persistance, automatisation offensive, publication de détails exploitables et toute action sans mandat sont hors périmètre.

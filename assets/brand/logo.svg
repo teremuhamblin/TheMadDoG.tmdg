@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+<title id="title">Logo TheMadDoG.tmdg</title><desc id="desc">Bouclier géométrique cyan, violet et vert sur fond bleu nuit.</desc>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".55" stop-color="#a78bfa"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs>
+<rect width="256" height="256" rx="58" fill="#07111f"/>
+<ellipse cx="128" cy="128" rx="104" ry="48" fill="none" stroke="url(#g)" stroke-width="5" transform="rotate(-24 128 128)" opacity=".8"/>
+<path d="M128 38l58 23v58c0 50-25 84-58 105-33-21-58-55-58-105V61z" fill="#0b1a2e" stroke="url(#g)" stroke-width="7" stroke-linejoin="round"/>
+<path d="M94 128l24 24 46-52" fill="none" stroke="#34d399" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="205" cy="72" r="8" fill="#22d3ee"/><circle cx="52" cy="188" r="6" fill="#a78bfa"/>
+</svg>

@@ -1,41 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
-  <title id="title">TheMadDoG.tmdg — portfolio sécurité responsable</title>
-  <desc id="desc">Bannière abstraite sombre avec une forme géométrique violette et des lignes cyan évoquant l’analyse de systèmes.</desc>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#080A12"/>
-      <stop offset="1" stop-color="#15102A"/>
-    </linearGradient>
-    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#A78BFA"/>
-      <stop offset="1" stop-color="#67E8F9"/>
-    </linearGradient>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M32 0H0V32" fill="none" stroke="#94A3B8" stroke-opacity=".12" stroke-width="1"/>
-    </pattern>
-    <radialGradient id="halo">
-      <stop offset="0" stop-color="#7C3AED" stop-opacity=".28"/>
-      <stop offset="1" stop-color="#7C3AED" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="1200" height="360" rx="28" fill="url(#bg)"/>
-  <rect width="1200" height="360" rx="28" fill="url(#grid)"/>
-  <ellipse cx="920" cy="180" rx="310" ry="250" fill="url(#halo)"/>
-  <g fill="none" stroke="url(#glow)" stroke-width="2">
-    <path d="M760 80h100l40 40v120l-40 40H760l-40-40V120z" opacity=".8"/>
-    <path d="M800 120h60l20 20v80l-20 20h-60l-20-20v-80z" opacity=".55"/>
-    <path d="M760 180h120M820 120v120" opacity=".38"/>
-    <circle cx="820" cy="180" r="18" fill="#A78BFA" fill-opacity=".2"/>
-  </g>
-  <g fill="#67E8F9">
-    <circle cx="720" cy="120" r="4"/><circle cx="940" cy="100" r="4"/>
-    <circle cx="960" cy="240" r="4"/><circle cx="700" cy="240" r="4"/>
-  </g>
-  <g stroke="#67E8F9" stroke-opacity=".5" stroke-width="1.5">
-    <path d="M720 120h40M920 100h20M900 240h60M700 240h40"/>
-  </g>
-  <text x="72" y="145" fill="#A78BFA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" letter-spacing="4">PORTFOLIO / SÉCURITÉ RESPONSABLE</text>
-  <text x="68" y="205" fill="#F8FAFC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="48" font-weight="700">TheMadDoG.tmdg</text>
-  <text x="72" y="250" fill="#CBD5E1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="19">Comprendre les systèmes. Réduire les risques.</text>
-  <rect x="72" y="282" width="132" height="3" rx="2" fill="url(#glow)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">TheMadDoG.tmdg — v1.5</title>
+<desc id="desc">Bannière 2026 : bouclier géométrique, orbites cyan et violettes, réseau défensif et mention sécurité autorisée.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#07111f"/><stop offset=".55" stop-color="#0b1a2e"/><stop offset="1" stop-color="#1e1b4b"/></linearGradient>
+<linearGradient id="glow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".55" stop-color="#a78bfa"/><stop offset="1" stop-color="#34d399"/></linearGradient>
+<radialGradient id="halo"><stop offset="0" stop-color="#22d3ee" stop-opacity=".32"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#93c5fd" stroke-opacity=".1"/></pattern>
+</defs>
+<rect width="1200" height="630" rx="36" fill="url(#bg)"/>
+<rect width="1200" height="630" rx="36" fill="url(#grid)"/>
+<circle cx="930" cy="300" r="300" fill="url(#halo)"/>
+<g fill="none" stroke="url(#glow)" stroke-width="3">
+<ellipse cx="920" cy="300" rx="245" ry="120" transform="rotate(-24 920 300)" opacity=".75"/>
+<ellipse cx="920" cy="300" rx="245" ry="120" transform="rotate(38 920 300)" opacity=".5"/>
+<circle cx="920" cy="300" r="150" stroke-dasharray="4 14" opacity=".65"/>
+<path d="M920 150l105 42v105c0 92-45 155-105 193-60-38-105-101-105-193V192z" fill="#0b1a2e" fill-opacity=".82"/>
+<path d="M920 205l62 25v68c0 55-26 94-62 118-36-24-62-63-62-118v-68z" opacity=".8"/>
+<path d="M878 306l30 30 58-66" stroke="#34d399" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g fill="#e0f2fe"><circle cx="716" cy="205" r="7"/><circle cx="1090" cy="190" r="6"/><circle cx="1065" cy="445" r="7"/><circle cx="755" cy="455" r="5"/></g>
+<text x="78" y="150" fill="#67e8f9" font-family="ui-monospace,Consolas,monospace" font-size="25" font-weight="700" letter-spacing="5">PORTFOLIO · V1.5 · 2026</text>
+<text x="74" y="252" fill="#f8fafc" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="88" font-weight="850" letter-spacing="-3">TheMadDoG</text>
+<text x="78" y="322" fill="#a78bfa" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="54" font-weight="800">.tmdg</text>
+<text x="78" y="405" fill="#cbd5e1" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="31">Sécurité autorisée · Défense · Preuve</text>
+<rect x="78" y="455" width="360" height="54" rx="27" fill="none" stroke="#34d399" stroke-width="2"/>
+<circle cx="112" cy="482" r="8" fill="#34d399"/>
+<text x="136" y="492" fill="#d1fae5" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="23" font-weight="700">0 alerte · badges verts</text>
+<text x="78" y="565" fill="#94a3b8" font-family="ui-monospace,Consolas,monospace" font-size="21">WebERA · BLUETeam · REDTeam</text>
 </svg>

@@ -1,908 +1,112 @@
 <!doctype html>
 <html lang="fr" data-theme="dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="TheMadDoG.tmdg : sécurité des systèmes, recherche en laboratoire, Red Team autorisée et amélioration défensive.">
-  <meta name="theme-color" content="#07080d">
-  <meta name="color-scheme" content="dark light">
-  <meta property="og:title" content="TheMadDoG.tmdg — Sécurité, recherche & défense">
-  <meta property="og:description" content="Portfolio sécurité : Red Team autorisée, threat intelligence, résultats vérifiables.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://teremuhamblin.github.io/TheMadDoG.tmdg/">
-  <link rel="canonical" href="https://teremuhamblin.github.io/TheMadDoG.tmdg/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080d'/%3E%3Cpath d='M16 46L32 16l16 30-16-8z' fill='none' stroke='%23b38cff' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <title>TheMadDoG.tmdg — Sécurité, recherche &amp; défense</title>
-
-  <script>
-    (() => {
-      const root = document.documentElement;
-      root.classList.add("js");
-      try {
-        const saved = localStorage.getItem("tmdg-theme");
-        const pref = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-        root.dataset.theme = saved === "light" || saved === "dark" ? saved : pref;
-      } catch {
-        root.dataset.theme = "dark";
-      }
-    })();
-  </script>
-
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #07080d;
-      --surface: #0e1118;
-      --surface-alt: #151a24;
-      --text: #f3f5fa;
-      --muted: #9aa4b5;
-      --accent: #b38cff;
-      --accent-2: #4fd1e8;
-      --line: #232b3b;
-      --warning: #ffd479;
-      --ok: #5eead4;
-      --width: 1180px;
-      --header-height: 68px;
-      --radius: 18px;
-      --shadow: 0 24px 70px rgb(0 0 0 / 35%);
-      --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
-      --grid-line: rgb(255 255 255 / 3.5%);
-    }
-
-    html[data-theme="light"] {
-      color-scheme: light;
-      --bg: #f6f7fb;
-      --surface: #ffffff;
-      --surface-alt: #eef0f6;
-      --text: #12141c;
-      --muted: #505968;
-      --accent: #5b27c4;
-      --accent-2: #0a7a8f;
-      --line: #dde1ea;
-      --warning: #805500;
-      --ok: #0f766e;
-      --shadow: 0 20px 50px rgb(29 35 50 / 10%);
-      --grid-line: rgb(18 20 28 / 4.5%);
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: calc(var(--header-height) + 18px);
-    }
-
-    body {
-      min-width: 320px;
-      margin: 0;
-      color: var(--text);
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(ellipse 60rem 32rem at 10% -5%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%),
-        radial-gradient(ellipse 45rem 28rem at 95% 8%, color-mix(in srgb, var(--accent-2) 12%, transparent), transparent 70%),
-        linear-gradient(var(--grid-line) 1px, transparent 1px),
-        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-      background-size: auto, auto, 56px 56px, 56px 56px;
-      background-attachment: scroll, scroll, scroll, scroll;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
-      font-size: 16px;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-    }
-
-    a { color: inherit; text-underline-offset: 0.2em; }
-    button, input, select { font: inherit; }
-    button, a { -webkit-tap-highlight-color: transparent; }
-    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-    ::selection { color: var(--bg); background: var(--accent); }
-
-    .container { width: min(calc(100% - 40px), var(--width)); margin-inline: auto; }
-
-    .progress {
-      position: fixed; z-index: 30; top: 0; left: 0;
-      width: 100%; height: 2px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      transform: scaleX(0); transform-origin: 0 50%;
-    }
-
-    .skip-link {
-      position: fixed; z-index: 40; top: 8px; left: 8px;
-      padding: 10px 14px; color: var(--bg); background: var(--accent);
-      border-radius: 8px; transform: translateY(-160%);
-    }
-    .skip-link:focus { transform: translateY(0); }
-
-    /* Header */
-    .site-header {
-      position: sticky; z-index: 20; top: 0;
-      background: color-mix(in srgb, var(--bg) 78%, transparent);
-      border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(18px) saturate(140%);
-    }
-    .header-inner { min-height: var(--header-height); display: flex; align-items: center; gap: 18px; }
-    .brand { color: var(--text); font-weight: 800; letter-spacing: -0.03em; text-decoration: none; white-space: nowrap; }
-    .brand-mark { margin-right: 8px; color: var(--accent); font-size: 1.25rem; }
-
-    .navigation { display: flex; gap: 2px; margin-left: auto; }
-    .navigation a {
-      padding: 8px 11px; color: var(--muted); border-radius: 999px;
-      font-size: 0.85rem; text-decoration: none; transition: color .2s, background .2s;
-    }
-    .navigation a:hover,
-    .navigation a[aria-current="location"] { color: var(--text); background: var(--surface-alt); }
-
-    .header-actions { display: flex; gap: 8px; }
-    .icon-button, .menu-button {
-      min-width: 42px; min-height: 42px; display: inline-grid; place-items: center;
-      padding: 8px 11px; color: var(--text); background: var(--surface);
-      border: 1px solid var(--line); border-radius: 12px; cursor: pointer;
-      transition: border-color .2s, transform .2s;
-    }
-    .icon-button:hover, .menu-button:hover { border-color: var(--accent); }
-    .menu-button { display: none; }
-
-    /* Hero */
-    .hero { padding: clamp(64px, 11vw, 132px) 0 clamp(56px, 8vw, 96px); }
-    .hero-grid {
-      display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr);
-      align-items: center; gap: clamp(32px, 6vw, 80px);
-    }
-
-    .status-pill {
-      display: inline-flex; align-items: center; gap: 10px;
-      margin: 0 0 22px; padding: 6px 14px 6px 10px;
-      color: var(--muted); background: var(--surface);
-      border: 1px solid var(--line); border-radius: 999px;
-      font-family: var(--mono); font-size: 0.76rem;
-    }
-    .status-pill::before {
-      content: ""; width: 8px; height: 8px; border-radius: 50%;
-      background: var(--ok); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 22%, transparent);
-    }
-
-    h1 {
-      margin: 0; font-size: clamp(2.9rem, 8vw, 6.6rem);
-      line-height: 0.95; letter-spacing: -0.07em;
-    }
-    h1 span {
-      display: block; color: transparent;
-      background: linear-gradient(100deg, var(--accent), var(--accent-2));
-      -webkit-background-clip: text; background-clip: text;
-    }
-
-    .hero-lead { max-width: 640px; margin: 26px 0 0; color: var(--muted); font-size: clamp(1.05rem, 1.8vw, 1.22rem); }
-    .hero-lead strong { color: var(--text); font-weight: 650; }
-
-    .tag-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 0; padding: 0; list-style: none; }
-    .tag {
-      padding: 6px 12px; color: var(--muted); background: var(--surface);
-      border: 1px solid var(--line); border-radius: 999px; font-size: 0.78rem;
-    }
-    .tag-accent { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); }
-
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-    .button {
-      min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 10px 18px; color: var(--text); background: var(--surface);
-      border: 1px solid var(--line); border-radius: 12px;
-      font-size: 0.9rem; font-weight: 650; text-decoration: none; cursor: pointer;
-      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
-    }
-    .button:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .button-primary {
-      color: #0d0818; border-color: transparent;
-      background: linear-gradient(100deg, var(--accent), color-mix(in srgb, var(--accent) 55%, var(--accent-2)));
-      box-shadow: 0 10px 30px color-mix(in srgb, var(--accent) 30%, transparent);
-    }
-    html[data-theme="light"] .button-primary { color: #fff; }
-
-    /* Terminal */
-    .terminal {
-      background: color-mix(in srgb, var(--surface) 92%, transparent);
-      border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
-      border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden;
-    }
-    .terminal-bar {
-      display: flex; align-items: center; gap: 7px; padding: 12px 16px;
-      border-bottom: 1px solid var(--line); background: var(--surface-alt);
-    }
-    .terminal-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
-    .terminal-bar i:nth-child(1) { background: #ff6b6b; }
-    .terminal-bar i:nth-child(2) { background: #ffd479; }
-    .terminal-bar i:nth-child(3) { background: #5eead4; }
-    .terminal-bar span { margin-left: 8px; color: var(--muted); font-family: var(--mono); font-size: 0.74rem; }
-    .terminal-body { margin: 0; padding: 20px; font-family: var(--mono); font-size: 0.8rem; line-height: 1.9; }
-    .terminal-body .row { display: flex; justify-content: space-between; gap: 14px; border-bottom: 1px dashed var(--line); }
-    .terminal-body .row:last-child { border-bottom: 0; }
-    .terminal-body .k { color: var(--muted); }
-    .terminal-body .v { color: var(--text); text-align: right; }
-    .terminal-body .ok { color: var(--ok); }
-    .terminal-body .prompt { color: var(--accent); }
-    .cursor::after { content: "▍"; color: var(--accent); animation: blink 1.1s steps(2) infinite; }
-    @keyframes blink { 50% { opacity: 0; } }
-
-    /* Stats */
-    .stats {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-      margin-top: clamp(40px, 6vw, 72px);
-      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-      overflow: hidden;
-    }
-    .stat { padding: 22px 24px; border-right: 1px solid var(--line); }
-    .stat:last-child { border-right: 0; }
-    .stat strong { display: block; font-size: clamp(1.7rem, 3vw, 2.3rem); letter-spacing: -0.05em; line-height: 1.1; }
-    .stat span { color: var(--muted); font-size: 0.82rem; }
-
-    /* Sections */
-    main > section:not(.hero) {
-      padding: clamp(64px, 9vw, 108px) 0;
-      content-visibility: auto; contain-intrinsic-size: auto 700px;
-    }
-    main > section:nth-of-type(even):not(.hero) {
-      background: color-mix(in srgb, var(--surface) 38%, transparent);
-      border-block: 1px solid var(--line);
-    }
-
-    .section-heading { max-width: 780px; margin-bottom: 38px; }
-    .section-kicker {
-      display: block; margin-bottom: 12px; color: var(--accent);
-      font-family: var(--mono); font-size: 0.76rem; font-weight: 700;
-      letter-spacing: 0.12em; text-transform: uppercase;
-    }
-    .section-heading h2 {
-      margin: 0; font-size: clamp(1.9rem, 4vw, 3.1rem);
-      line-height: 1.1; letter-spacing: -0.055em;
-    }
-    .section-heading p { margin: 16px 0 0; color: var(--muted); }
-
-    /* Cards with spotlight */
-    .spot {
-      position: relative; overflow: hidden;
-      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-      transition: border-color .25s, transform .25s;
-    }
-    .spot::before {
-      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
-      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%),
-        color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%);
-      transition: opacity .3s;
-    }
-    .spot:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
-    .spot:hover::before { opacity: 1; }
-    .spot > * { position: relative; }
-
-    .bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
-    .card { padding: 26px; }
-    .bento .card:nth-child(1) { grid-column: span 3; }
-    .bento .card:nth-child(2) { grid-column: span 3; }
-    .bento .card:nth-child(3) { grid-column: span 6; }
-    .card-symbol {
-      width: 40px; height: 40px; display: grid; place-items: center;
-      color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface));
-      border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
-      border-radius: 12px; font-size: 1.15rem;
-    }
-    .card h3 { margin: 16px 0 8px; font-size: 1.1rem; letter-spacing: -0.02em; }
-    .card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
-
-    /* Timeline */
-    .method-grid {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px; counter-reset: step; position: relative;
-    }
-    .method-step { padding: 24px; min-height: 170px; counter-increment: step; }
-    .method-step::before {
-      content: "0" counter(step); display: block; margin-bottom: 14px;
-      color: var(--accent); font-family: var(--mono); font-size: 0.8rem; font-weight: 700;
-    }
-    .method-step h3 { margin: 0 0 8px; font-size: 1.1rem; }
-    .method-step p { margin: 0; color: var(--muted); font-size: 0.88rem; }
-
-    .notice {
-      margin-top: 22px; padding: 16px 20px; color: var(--muted);
-      background: color-mix(in srgb, var(--warning) 8%, var(--surface));
-      border: 1px solid color-mix(in srgb, var(--warning) 28%, var(--line));
-      border-left: 3px solid var(--warning); border-radius: 4px 12px 12px 4px;
-      font-size: 0.88rem;
-    }
-    .notice strong { color: var(--text); }
-
-    /* Tools */
-    .tool-list { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
-    .tool-list li {
-      padding: 10px 15px; color: var(--muted); background: var(--surface);
-      border: 1px solid var(--line); border-radius: 999px; font-size: 0.86rem;
-      transition: color .2s, border-color .2s, transform .2s;
-    }
-    .tool-list li:hover { color: var(--text); border-color: var(--accent); transform: translateY(-2px); }
-
-    /* Projects */
-    .filters { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin-bottom: 22px; }
-    .field { display: grid; gap: 6px; }
-    .field label { color: var(--muted); font-size: 0.8rem; font-weight: 700; }
-    .field-search { position: relative; }
-    .field-search kbd {
-      position: absolute; right: 10px; bottom: 11px; padding: 1px 7px;
-      color: var(--muted); background: var(--surface-alt); border: 1px solid var(--line);
-      border-radius: 6px; font-family: var(--mono); font-size: 0.7rem; pointer-events: none;
-    }
-    .field input, .field select {
-      min-width: min(300px, 80vw); min-height: 46px; padding: 9px 12px;
-      color: var(--text); background: var(--surface);
-      border: 1px solid var(--line); border-radius: 12px;
-    }
-    .field input { padding-right: 56px; }
-
-    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .project-card { min-height: 190px; display: flex; flex-direction: column; padding: 26px; }
-    .project-card[hidden] { display: none; }
-    .project-top { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
-    .project-card h3 { margin: 0; font-size: 1.15rem; letter-spacing: -0.02em; }
-    .project-card p { color: var(--muted); font-size: 0.92rem; }
-    .project-status {
-      padding: 4px 10px; color: var(--accent);
-      border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--line));
-      border-radius: 999px; font-family: var(--mono); font-size: 0.7rem; white-space: nowrap;
-    }
-    .project-type {
-      margin-top: auto; color: var(--muted); font-family: var(--mono);
-      font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
-    }
-    .empty {
-      display: none; padding: 28px; color: var(--muted); text-align: center;
-      border: 1px dashed var(--line); border-radius: var(--radius);
-    }
-    .empty.show { display: block; }
-
-    /* Proof */
-    .proof-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
-    .proof-list li { padding: 24px; }
-    .proof-list strong, .proof-list span { display: block; }
-    .proof-list strong { margin-bottom: 6px; font-size: 1.02rem; }
-    .proof-list span { color: var(--muted); font-size: 0.9rem; }
-
-    /* Contact */
-    .contact-panel {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px;
-      padding: clamp(24px, 4vw, 40px);
-      background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, var(--surface)), var(--surface) 65%);
-      border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--line));
-      border-radius: var(--radius);
-    }
-    .contact-panel p { max-width: 640px; margin: 0; color: var(--muted); }
-
-    .site-footer { padding: 36px 0; color: var(--muted); border-top: 1px solid var(--line); font-size: 0.85rem; }
-    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
-
-    .sr-only {
-      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
-    }
-
-    /* Reveal (actif seulement si JS) */
-    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
-    .js .reveal.in { opacity: 1; transform: none; }
-
-    @media (max-width: 1000px) {
-      :root { --header-height: 64px; }
-      .menu-button { display: inline-grid; }
-      .navigation {
-        position: absolute; top: calc(var(--header-height) - 1px); right: 20px; left: 20px;
-        display: none; padding: 10px; background: var(--surface);
-        border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow);
-      }
-      .navigation.open { display: grid; }
-      .navigation a { padding: 12px; border-radius: 10px; }
-      .hero-grid { grid-template-columns: 1fr; }
-      .terminal { max-width: 580px; }
-      .method-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .stat:nth-child(2) { border-right: 0; }
-      .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
-    }
-
-    @media (max-width: 680px) {
-      .container { width: min(calc(100% - 28px), var(--width)); }
-      .hero { padding-top: 56px; }
-      .bento, .project-grid, .proof-list, .method-grid { grid-template-columns: 1fr; }
-      .bento .card:nth-child(n) { grid-column: auto; }
-      .method-step { min-height: 0; }
-      .field, .field input, .field select { width: 100%; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-      }
-      .js .reveal { opacity: 1; transform: none; }
-    }
-
-    @media print {
-      :root { --bg: #fff; --surface: #fff; --text: #111; --muted: #444; --line: #bbb; }
-      body { background: #fff; font-size: 11pt; }
-      .site-header, .hero-actions, .filters, .back-to-top, .progress, .terminal { display: none !important; }
-      main > section:not(.hero) { padding: 24px 0; content-visibility: visible; }
-      .js .reveal { opacity: 1; transform: none; }
-      .card, .project-card, .method-step, .contact-panel { break-inside: avoid; box-shadow: none; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TheMadDoG.tmdg — Sécurité autorisée, défense &amp; preuve</title>
+<meta name="description" content="Portfolio v1.5 de sécurité autorisée et défensive : WebERA, BLUETeam, REDTeam, méthode vérifiable, documentation et qualité GitHub.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#07111f">
+<link rel="canonical" href="https://teremuhamblin.github.io/TheMadDoG.tmdg/">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="TheMadDoG.tmdg — v1.5">
+<meta property="og:description" content="Comprendre les systèmes. Réduire les risques. Rendre chaque résultat vérifiable.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://teremuhamblin.github.io/TheMadDoG.tmdg/">
+<meta property="og:image" content="https://teremuhamblin.github.io/TheMadDoG.tmdg/assets/brand/banner.svg">
+<style>
+:root{--bg:#07111f;--bg2:#0b1a2e;--card:rgba(255,255,255,.055);--card2:rgba(255,255,255,.09);--text:#eef6ff;--muted:#a9bdd3;--line:rgba(148,197,255,.22);--cyan:#22d3ee;--violet:#a78bfa;--green:#34d399;--amber:#fbbf24;--shadow:0 24px 70px rgba(0,0,0,.38);--radius:24px}
+[data-theme=light]{--bg:#f4f8fd;--bg2:#e8f1fb;--card:rgba(255,255,255,.78);--card2:#fff;--text:#10233c;--muted:#4c637e;--line:rgba(37,99,235,.2);--cyan:#0369a1;--violet:#6d28d9;--green:#047857;--amber:#b45309;--shadow:0 24px 60px rgba(30,64,175,.14)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(900px 520px at 12% -5%,rgba(34,211,238,.22),transparent 60%),radial-gradient(900px 560px at 92% 0,rgba(167,139,250,.2),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2));color:var(--text);line-height:1.65;overflow-x:hidden}
+a{color:var(--cyan)}img{max-width:100%;height:auto;display:block}:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:8px}.skip{position:absolute;left:1rem;top:-5rem;background:var(--text);color:var(--bg);padding:.7rem 1rem;border-radius:999px;z-index:99}.skip:focus{top:1rem}
+.wrap{width:min(1180px,calc(100% - 2rem));margin-inline:auto}header{position:sticky;top:0;z-index:50;backdrop-filter:blur(18px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}.nav{display:flex;align-items:center;gap:1rem;min-height:72px}.brand{display:flex;align-items:center;gap:.75rem;color:var(--text);text-decoration:none;font-weight:850;letter-spacing:-.02em}.brand img{width:42px;height:42px}.brand small{display:block;color:var(--muted);font-weight:650;letter-spacing:.08em;text-transform:uppercase;font-size:.62rem}.links{display:flex;gap:.25rem;margin-left:auto}.links a{color:var(--muted);text-decoration:none;padding:.55rem .75rem;border-radius:999px;font-weight:650}.links a:hover{color:var(--text);background:var(--card2)}button{font:inherit;cursor:pointer}.icon-btn,.menu-btn{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;min-width:44px;min-height:44px;padding:.55rem .8rem}.menu-btn{display:none}
+.hero{padding:clamp(3.5rem,8vw,7rem) 0 3rem;display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}.eyebrow{display:inline-flex;gap:.5rem;align-items:center;border:1px solid var(--line);background:var(--card);padding:.4rem .75rem;border-radius:999px;color:var(--muted);font-weight:750;font-size:.86rem}.dot{width:.55rem;height:.55rem;border-radius:50%;background:var(--green);box-shadow:0 0 0 6px color-mix(in srgb,var(--green) 18%,transparent)}h1{font-size:clamp(2.7rem,7vw,5.6rem);line-height:.98;letter-spacing:-.055em;margin:1.1rem 0}.grad{background:linear-gradient(92deg,var(--cyan),var(--violet),var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}.lead{font-size:clamp(1.05rem,2vw,1.3rem);color:var(--muted);max-width:42rem}.actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.15rem;border-radius:999px;text-decoration:none;font-weight:800;border:1px solid var(--line);color:var(--text);background:var(--card)}.btn.primary{background:linear-gradient(92deg,#0284c7,#7c3aed);color:white;border:0;box-shadow:var(--shadow)}.btn:hover{transform:translateY(-2px)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:2rem}.stat{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:1rem}.stat b{display:block;font-size:1.35rem}.stat span{color:var(--muted);font-size:.9rem}
+.visual{position:relative}.visual .banner{border-radius:32px;border:1px solid var(--line);box-shadow:var(--shadow)}.orbit{position:absolute;inset:auto -1rem -1.4rem auto;width:min(46%,240px);filter:drop-shadow(0 18px 35px rgba(0,0,0,.35))}.terminal{margin-top:2.2rem;background:#050b14;color:#dbeafe;border:1px solid rgba(125,211,252,.28);border-radius:20px;padding:1rem 1.1rem;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92rem;overflow:auto}.terminal b{color:#34d399}.terminal span{color:#93c5fd}
+section{padding:clamp(3rem,7vw,5.5rem) 0}.section-head{max-width:46rem;margin-bottom:2rem}.kicker{color:var(--cyan);font-weight:850;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}h2{font-size:clamp(2rem,4.5vw,3.4rem);line-height:1.05;letter-spacing:-.04em;margin:.5rem 0}.section-head p,.muted{color:var(--muted)}.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem}.card{grid-column:span 2;border:1px solid var(--line);background:linear-gradient(160deg,var(--card2),var(--card));border-radius:var(--radius);padding:1.4rem;box-shadow:0 10px 35px rgba(0,0,0,.08);transition:transform .25s,border-color .25s}.card:hover{transform:translateY(-4px);border-color:var(--cyan)}.card.wide{grid-column:span 3}.card h3{margin:.8rem 0 .4rem;font-size:1.35rem}.card p{color:var(--muted)}.card img.icon{width:64px;height:64px}.tag{display:inline-block;padding:.25rem .6rem;border-radius:999px;background:color-mix(in srgb,var(--cyan) 14%,transparent);color:var(--cyan);font-weight:800;font-size:.78rem}.card a{font-weight:800;text-decoration:none}.card a:hover{text-decoration:underline}
+.method{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:step}.step{position:relative;border-top:3px solid var(--cyan);background:var(--card);border-radius:0 0 20px 20px;padding:1.3rem}.step:before{counter-increment:step;content:"0" counter(step);font-weight:900;color:var(--violet);font-size:1.6rem}.step p{color:var(--muted)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.panel{border:1px solid var(--line);background:var(--card);border-radius:var(--radius);padding:1.5rem}.panel ul{padding-left:1.2rem;color:var(--muted)}.panel li::marker{color:var(--green)}.badges{display:flex;flex-wrap:wrap;gap:.6rem}.badges img{height:28px}.docs{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}.docs a{display:block;border:1px solid var(--line);background:var(--card);color:var(--text);text-decoration:none;border-radius:18px;padding:1rem;font-weight:800}.docs span{display:block;color:var(--muted);font-weight:550;font-size:.92rem;margin-top:.3rem}
+footer{border-top:1px solid var(--line);padding:2.5rem 0;color:var(--muted)}.foot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.reveal.visible{opacity:1;transform:none}
+@media(max-width:900px){.hero,.split{grid-template-columns:1fr}.card,.card.wide{grid-column:span 3}.method,.docs{grid-template-columns:repeat(2,1fr)}.links{position:absolute;top:72px;left:1rem;right:1rem;display:none;flex-direction:column;background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:.7rem;box-shadow:var(--shadow)}.links.open{display:flex}.menu-btn{display:block;margin-left:auto}}
+@media(max-width:600px){.wrap{width:min(100% - 1.25rem,1180px)}.stats{grid-template-columns:1fr}.card,.card.wide{grid-column:span 6}.method,.docs{grid-template-columns:1fr}.brand small{display:none}.hero{padding-top:2.5rem}.orbit{position:relative;inset:auto;margin:-2rem 0 0 auto}.actions .btn{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+@media print{header,.actions{display:none}body{background:white;color:black}.card,.panel,.stat{box-shadow:none}}
+</style>
+<script>try{var t=localStorage.getItem('tmdg-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: light)').matches)document.documentElement.dataset.theme='light'}catch(e){}</script>
 </head>
-
-<body id="top">
-  <div class="progress" id="progress" aria-hidden="true"></div>
-  <a class="skip-link" href="#main-content">Aller au contenu</a>
-
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Accueil TheMadDoG.tmdg">
-        <span class="brand-mark" aria-hidden="true">⟢</span>TheMadDoG.tmdg
-      </a>
-
-      <nav class="navigation" id="main-navigation" aria-label="Navigation principale">
-        <a href="#identite">Identité</a>
-        <a href="#cycle">Cycle</a>
-        <a href="#arsenal">Arsenal</a>
-        <a href="#operations">Projets</a>
-        <a href="#validation">Validation</a>
-        <a href="#communications">Contact</a>
-      </nav>
-
-      <div class="header-actions">
-        <button class="icon-button" id="theme-toggle" type="button"
-                aria-label="Activer le thème clair" title="Changer de thème">
-          <span aria-hidden="true">◐</span>
-        </button>
-        <button class="menu-button" id="menu-toggle" type="button"
-                aria-controls="main-navigation" aria-expanded="false" aria-label="Ouvrir le menu">
-          <span aria-hidden="true">☰</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main id="main-content">
-    <section class="hero" id="synthese" aria-labelledby="hero-title">
-      <div class="container">
-        <div class="hero-grid">
-          <div>
-            <p class="status-pill">Portfolio · Sécurité des systèmes · Recherche</p>
-            <h1 id="hero-title">TheMadDoG<span>.tmdg</span></h1>
-            <p class="hero-lead">
-              <strong>Comprendre les systèmes. Réduire les risques.</strong><br>
-              Un portfolio dédié à la sécurité, à l’expérimentation en laboratoire et aux pratiques défensives vérifiables.
-            </p>
-            <ul class="tag-list" aria-label="Principes et domaines">
-              <li class="tag tag-accent">Autorisation d’abord</li>
-              <li class="tag">Recherche en laboratoire</li>
-              <li class="tag">Red Team encadrée</li>
-              <li class="tag">Défense &amp; remédiation</li>
-            </ul>
-            <div class="hero-actions">
-              <a class="button button-primary" href="#operations">Explorer les projets <span aria-hidden="true">→</span></a>
-              <a class="button" href="#cycle">Voir la méthode</a>
-            </div>
-          </div>
-
-          <aside class="terminal reveal" aria-label="Résumé de l’approche opérationnelle">
-            <div class="terminal-bar" aria-hidden="true">
-              <i></i><i></i><i></i><span>validate-first.sh</span>
-            </div>
-            <div class="terminal-body">
-              <div class="row"><span class="k">mandat</span><span class="v ok">explicite ✓</span></div>
-              <div class="row"><span class="k">périmètre</span><span class="v">défini &amp; autorisé</span></div>
-              <div class="row"><span class="k">environnement</span><span class="v">laboratoire / mandat</span></div>
-              <div class="row"><span class="k">priorité</span><span class="v">impact minimal</span></div>
-              <div class="row"><span class="k">livrable</span><span class="v">preuves &amp; reco.</span></div>
-              <div class="row"><span class="prompt">$</span><span class="v cursor">en attente de clarification</span></div>
-            </div>
-          </aside>
-        </div>
-
-        <div class="stats reveal" aria-label="Chiffres clés du portfolio">
-          <div class="stat"><strong>5</strong><span>projets au registre</span></div>
-          <div class="stat"><strong>4</strong><span>étapes du cycle</span></div>
-          <div class="stat"><strong>10</strong><span>axes de pratique</span></div>
-          <div class="stat"><strong>1.4</strong><span>version stable</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="identite" aria-labelledby="about-title">
-      <div class="container">
-        <div class="section-heading reveal">
-          <span class="section-kicker">01 / Identité</span>
-          <h2 id="about-title">La sécurité, de l’analyse à l’amélioration</h2>
-          <p>
-            Ce portfolio présente des axes de pratique et des projets. Les statuts affichés sont déclaratifs :
-            ils ne constituent pas une validation indépendante ni une preuve de certification ou d’habilitation.
-          </p>
-        </div>
-        <div class="bento">
-          <article class="card spot reveal">
-            <span class="card-symbol" aria-hidden="true">⌕</span>
-            <h3>Évaluer avec méthode</h3>
-            <p>Examiner des systèmes dans un cadre défini, proportionné et approuvé au préalable.</p>
-          </article>
-          <article class="card spot reveal">
-            <span class="card-symbol" aria-hidden="true">⌘</span>
-            <h3>Apprendre en laboratoire</h3>
-            <p>Documenter des expérimentations isolées, des limites techniques et des résultats reproductibles.</p>
-          </article>
-          <article class="card spot reveal">
-            <span class="card-symbol" aria-hidden="true">◇</span>
-            <h3>Renforcer la défense</h3>
-            <p>Transformer les constats en recommandations priorisées, utiles aux équipes responsables.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="cycle" aria-labelledby="method-title">
-      <div class="container">
-        <div class="section-heading reveal">
-          <span class="section-kicker">02 / Cycle de travail</span>
-          <h2 id="method-title">Un cycle validate-first</h2>
-          <p>
-            Aucune vérification active ne commence sans autorisation explicite, périmètre documenté
-            et règles d’engagement comprises.
-          </p>
-        </div>
-        <div class="method-grid">
-          <article class="method-step spot reveal">
-            <h3>Cadrer</h3>
-            <p>Confirmer mandat, cibles, exclusions, calendrier et contacts d’escalade.</p>
-          </article>
-          <article class="method-step spot reveal">
-            <h3>Observer</h3>
-            <p>Choisir des actions proportionnées au besoin et à l’environnement autorisé.</p>
-          </article>
-          <article class="method-step spot reveal">
-            <h3>Valider</h3>
-            <p>Effectuer uniquement les vérifications prévues, avec arrêt en cas d’impact inattendu.</p>
-          </article>
-          <article class="method-step spot reveal">
-            <h3>Restituer</h3>
-            <p>Fournir preuves minimales, limites, risques et recommandations de remédiation.</p>
-          </article>
-        </div>
-        <p class="notice reveal">
-          <strong>Règle d’arrêt :</strong> si l’autorisation, le périmètre ou les règles ne sont pas clairs,
-          l’activité est suspendue jusqu’à clarification. Aucun contenu de ce site n’autorise l’intervention
-          sur un système tiers.
-        </p>
-      </div>
-    </section>
-
-    <section id="arsenal" aria-labelledby="domains-title">
-      <div class="container">
-        <div class="section-heading reveal">
-          <span class="section-kicker">03 / Arsenal</span>
-          <h2 id="domains-title">Axes de pratique &amp; environnements</h2>
-          <p>
-            Ces catégories décrivent les thèmes du portfolio ; elles ne constituent ni une autorisation
-            d’intervention ni une preuve d’expérience certifiée.
-          </p>
-        </div>
-        <ul class="tool-list reveal">
-          <li>Sécurité applicative</li>
-          <li>Réseaux &amp; systèmes</li>
-          <li>Analyse binaire</li>
-          <li>Cloud &amp; conteneurs</li>
-          <li>Mobile &amp; IoT</li>
-          <li>Détection &amp; télémétrie</li>
-          <li>Threat Intelligence</li>
-          <li>Architecture défensive</li>
-          <li>Environnements de formation</li>
-          <li>Automatisation de contrôles</li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="operations" aria-labelledby="projects-title">
-      <div class="container">
-        <div class="section-heading reveal">
-          <span class="section-kicker">04 / Registre des projets</span>
-          <h2 id="projects-title">Projets</h2>
-          <p>
-            Recherche, formation et outillage présentés selon leur orientation. Les statuts sont déclaratifs
-            et restent à confirmer par des livrables publics liés.
-          </p>
-        </div>
-
-        <div class="filters" role="search">
-          <div class="field field-search">
-            <label for="project-search">Rechercher un projet</label>
-            <input id="project-search" type="search" placeholder="Nom ou orientation…" autocomplete="off">
-            <kbd aria-hidden="true" id="kbd-hint">Ctrl K</kbd>
-          </div>
-          <div class="field">
-            <label for="project-status">Filtrer par statut</label>
-            <select id="project-status">
-              <option value="all">Tous les statuts</option>
-              <option value="active">Actif</option>
-              <option value="research">Research</option>
-              <option value="progress">En cours</option>
-              <option value="beta">Bêta</option>
-              <option value="stable">Stable</option>
-            </select>
-          </div>
-          <button class="button" id="clear-filters" type="button">Réinitialiser</button>
-        </div>
-
-        <p class="sr-only" id="project-count" aria-live="polite"></p>
-
-        <div class="project-grid">
-          <article class="project-card spot reveal" data-status="active"
-                   data-search="shadowstrike framework laboratoire red team">
-            <div class="project-top">
-              <h3>ShadowStrike</h3>
-              <span class="project-status">Actif*</span>
-            </div>
-            <p>Framework de laboratoire orienté vers l’émulation contrôlée et la documentation des scénarios.</p>
-            <span class="project-type">Laboratoire</span>
-          </article>
-
-          <article class="project-card spot reveal" data-status="research"
-                   data-search="zeroday lab recherche vulnérabilités environnement dédié">
-            <div class="project-top">
-              <h3>ZeroDay-Lab</h3>
-              <span class="project-status">Research*</span>
-            </div>
-            <p>Recherche en environnement dédié, avec priorité à l’analyse, à la validation contrôlée et à la divulgation responsable.</p>
-            <span class="project-type">Recherche</span>
-          </article>
-
-          <article class="project-card spot reveal" data-status="progress"
-                   data-search="ctf mastermind formation défis compétition">
-            <div class="project-top">
-              <h3>CTF-Mastermind</h3>
-              <span class="project-status">En cours*</span>
-            </div>
-            <p>Ressources de formation et défis destinés à des environnements de compétition autorisés.</p>
-            <span class="project-type">Formation</span>
-          </article>
-
-          <article class="project-card spot reveal" data-status="beta"
-                   data-search="reconx inventaire automatisation autorisé">
-            <div class="project-top">
-              <h3>ReconX</h3>
-              <span class="project-status">Bêta*</span>
-            </div>
-            <p>Concept d’automatisation d’inventaire à utiliser uniquement sur des actifs explicitement autorisés.</p>
-            <span class="project-type">Automatisation</span>
-          </article>
-
-          <article class="project-card spot reveal" data-status="stable"
-                   data-search="smartcontract sentinel audit blockchain contrats intelligents">
-            <div class="project-top">
-              <h3>SmartContract-Sentinel</h3>
-              <span class="project-status">Stable*</span>
-            </div>
-            <p>Revue de sécurité de contrats intelligents et documentation des résultats et limites.</p>
-            <span class="project-type">Audit</span>
-          </article>
-        </div>
-
-        <p class="empty" id="empty-state">Aucun projet ne correspond à ces critères.</p>
-
-        <p class="notice">
-          * Statuts déclaratifs repris du portfolio ; consulter les dépôts et livrables liés pour vérifier l’état actuel.
-        </p>
-      </div>
-    </section>
-
-    <section id="validation" aria-labelledby="proof-title">
-      <div class="container">
-        <div class="section-heading reveal">
-          <span class="section-kicker">05 / Validation</span>
-          <h2 id="proof-title">Des résultats vérifiables</h2>
-          <p>Un livrable utile précise ce qui a été fait, ce qui ne l’a pas été et ce qui doit être corrigé.</p>
-        </div>
-        <ul class="proof-list">
-          <li class="spot reveal">
-            <strong>Contexte &amp; autorisation</strong>
-            <span>Mandat, périmètre et exclusions consignés.</span>
-          </li>
-          <li class="spot reveal">
-            <strong>Éléments minimaux</strong>
-            <span>Preuves nécessaires, sans collecte excessive de données.</span>
-          </li>
-          <li class="spot reveal">
-            <strong>Remédiation &amp; suivi</strong>
-            <span>Priorités, limites et validation de correction.</span>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="communications" aria-labelledby="contact-title">
-      <div class="container">
-        <div class="section-heading reveal">
-          <span class="section-kicker">06 / Collaboration</span>
-          <h2 id="contact-title">Parlons d’un cadre clair</h2>
-          <p>
-            Pour une collaboration, préciser l’objectif, le périmètre autorisé, la fenêtre de travail
-            et les règles de divulgation. Ne transmettez pas de secrets ni de données sensibles via un canal public.
-          </p>
-        </div>
-        <div class="contact-panel reveal">
-          <p>
-            Les échanges et validations doivent précéder toute activité technique.
-            Le dépôt GitHub permet de consulter les informations publiques du projet.
-          </p>
-          <a class="button button-primary"
-             href="https://github.com/teremuhamblin/TheMadDoG.tmdg"
-             target="_blank" rel="noopener noreferrer">
-            Voir le dépôt GitHub <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>© <span id="current-year">2026</span> TheMadDoG.tmdg · Portfolio de sécurité · v1.4</span>
-      <a class="back-to-top" href="#top">Retour en haut ↑</a>
-    </div>
-  </footer>
-
-  <script>
-    (() => {
-      "use strict";
-
-      const root = document.documentElement;
-      const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const themeButton = document.getElementById("theme-toggle");
-      const menuButton = document.getElementById("menu-toggle");
-      const navigation = document.getElementById("main-navigation");
-      const navLinks = [...navigation.querySelectorAll("a")];
-      const searchInput = document.getElementById("project-search");
-      const statusFilter = document.getElementById("project-status");
-      const projectCards = [...document.querySelectorAll(".project-card")];
-      const projectCount = document.getElementById("project-count");
-      const emptyState = document.getElementById("empty-state");
-      const themeMeta = document.querySelector('meta[name="theme-color"]');
-
-      const normalize = (value) =>
-        value.toLocaleLowerCase("fr").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-
-      const syncTheme = (theme) => {
-        themeButton.setAttribute("aria-label", `Activer le thème ${theme === "dark" ? "clair" : "sombre"}`);
-        themeMeta.content = theme === "dark" ? "#07080d" : "#f6f7fb";
-      };
-
-      const setTheme = (theme) => {
-        root.dataset.theme = theme;
-        syncTheme(theme);
-        try { localStorage.setItem("tmdg-theme", theme); } catch { /* session seulement */ }
-      };
-
-      syncTheme(root.dataset.theme);
-      themeButton.addEventListener("click", () =>
-        setTheme(root.dataset.theme === "dark" ? "light" : "dark"));
-
-      const closeMenu = () => {
-        navigation.classList.remove("open");
-        menuButton.setAttribute("aria-expanded", "false");
-        menuButton.setAttribute("aria-label", "Ouvrir le menu");
-      };
-
-      menuButton.addEventListener("click", () => {
-        const open = menuButton.getAttribute("aria-expanded") !== "true";
-        navigation.classList.toggle("open", open);
-        menuButton.setAttribute("aria-expanded", String(open));
-        menuButton.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
-      });
-
-      navLinks.forEach((link) => link.addEventListener("click", closeMenu));
-
-      document.addEventListener("click", (event) => {
-        if (!navigation.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
-      });
-
-      const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
-      document.getElementById("kbd-hint").textContent = isMac ? "⌘ K" : "Ctrl K";
-
-      document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") closeMenu();
-        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
-          event.preventDefault();
-          document.getElementById("operations")
-            .scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
-          searchInput.focus({ preventScroll: true });
-        }
-      });
-
-      const filterProjects = () => {
-        const query = normalize(searchInput.value.trim());
-        const status = statusFilter.value;
-        let visible = 0;
-
-        projectCards.forEach((card) => {
-          const text = normalize(`${card.dataset.search} ${card.textContent}`);
-          const show = text.includes(query) && (status === "all" || card.dataset.status === status);
-          card.hidden = !show;
-          if (show) visible += 1;
-        });
-
-        emptyState.classList.toggle("show", visible === 0);
-        projectCount.textContent =
-          `${visible} projet${visible === 1 ? "" : "s"} affiché${visible === 1 ? "" : "s"}.`;
-      };
-
-      searchInput.addEventListener("input", filterProjects);
-      statusFilter.addEventListener("change", filterProjects);
-      document.getElementById("clear-filters").addEventListener("click", () => {
-        searchInput.value = "";
-        statusFilter.value = "all";
-        filterProjects();
-        searchInput.focus();
-      });
-      filterProjects();
-
-      document.getElementById("current-year").textContent = String(new Date().getFullYear());
-
-      // Halo qui suit le curseur
-      document.querySelectorAll(".spot").forEach((el) => {
-        el.addEventListener("pointermove", (e) => {
-          const r = el.getBoundingClientRect();
-          el.style.setProperty("--mx", `${e.clientX - r.left}px`);
-          el.style.setProperty("--my", `${e.clientY - r.top}px`);
-        });
-      });
-
-      // Apparition progressive
-      const revealEls = document.querySelectorAll(".reveal");
-      if ("IntersectionObserver" in window && !reduceMotion) {
-        const revealObserver = new IntersectionObserver((entries, obs) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("in");
-              obs.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-        revealEls.forEach((el, i) => {
-          el.style.transitionDelay = `${(i % 4) * 60}ms`;
-          revealObserver.observe(el);
-        });
-      } else {
-        revealEls.forEach((el) => el.classList.add("in"));
-      }
-
-      // Navigation active
-      const sections = [...document.querySelectorAll("main section[id]")];
-      if ("IntersectionObserver" in window) {
-        const spy = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            navLinks.forEach((link) => {
-              if (link.hash === `#${entry.target.id}`) link.setAttribute("aria-current", "location");
-              else link.removeAttribute("aria-current");
-            });
-          });
-        }, { rootMargin: "-30% 0px -60% 0px" });
-        sections.forEach((s) => spy.observe(s));
-      }
-
-      // Barre de progression
-      const progress = document.getElementById("progress");
-      let ticking = false;
-      const updateProgress = () => {
-        const max = document.documentElement.scrollHeight - innerHeight;
-        progress.style.transform = `scaleX(${max > 0 ? Math.min(scrollY / max, 1) : 0})`;
-        ticking = false;
-      };
-      addEventListener("scroll", () => {
-        if (!ticking) { ticking = true; requestAnimationFrame(updateProgress); }
-      }, { passive: true });
-      updateProgress();
-    })();
-  </script>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header><nav class="wrap nav" aria-label="Navigation principale">
+<a class="brand" href="#top"><img src="assets/brand/logo.svg" alt="" width="42" height="42"><span>TheMadDoG.tmdg<small>Portfolio · v1.5</small></span></a>
+<button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="links">Menu</button>
+<div class="links" id="links"><a href="#projets">Projets</a><a href="#methode">Méthode</a><a href="#defense">Défense</a><a href="#qualite">Qualité</a><a href="#docs">Documentation</a></div>
+<button class="icon-btn" id="themeBtn" aria-label="Basculer le thème sombre ou clair" title="Thème sombre / clair">◐</button>
+</nav></header>
+<main id="contenu">
+<div class="wrap hero" id="top">
+<div>
+<span class="eyebrow"><span class="dot" aria-hidden="true"></span> Sécurité autorisée · défense · preuve</span>
+<h1>Comprendre.<br><span class="grad">Réduire les risques.</span><br>Prouver.</h1>
+<p class="lead">Portfolio v1.5 de <strong>TheMadDoG.tmdg</strong> : recherche défensive, émulation d’adversaire strictement autorisée, threat intelligence et ingénierie de la preuve. Aucun contenu offensif actionnable, aucun périmètre implicite.</p>
+<div class="actions"><a class="btn primary" href="#projets">Explorer les projets →</a><a class="btn" href="https://github.com/teremuhamblin/TheMadDoG.tmdg">Voir le dépôt GitHub</a><a class="btn" href="https://github.com/teremuhamblin/TheMadDoG.tmdg/blob/main/docs/README.md">Lire la documentation</a></div>
+<div class="stats" aria-label="Repères"><div class="stat"><b>3</b><span>projets reliés</span></div><div class="stat"><b>0</b><span>alerte visée en sécurité</span></div><div class="stat"><b>v1.5</b><span>design 2026 responsive</span></div></div>
+<div class="terminal" aria-label="Principe de fonctionnement"><b>$</b> <span>mandat</span> --explicite --borné --traçable<br><b>✓</b> autorisation vérifiée · périmètre respecté · résultat reproductible</div>
+</div>
+<div class="visual"><img class="banner" src="assets/brand/banner.svg" alt="Visuel abstrait TheMadDoG.tmdg : bouclier, orbite et réseau défensif" width="1200" height="630"><img class="orbit" src="assets/brand/hero-orbit.svg" alt="" width="480" height="480" aria-hidden="true"></div>
+</div>
+<section id="projets"><div class="wrap">
+<div class="section-head reveal"><span class="kicker">Écosystème</span><h2>Trois projets, une boucle de défense.</h2><p>Chaque dépôt garde son rôle. Le portfolio relie les intentions, les preuves et les décisions sans mélanger les périmètres.</p></div>
+<div class="bento">
+<article class="card wide reveal"><img class="icon" src="assets/icons/webera.svg" alt=""><span class="tag">Analyse web défensive</span><h3>WebERA</h3><p>Évaluation et durcissement d’applications web dans un cadre autorisé : surface exposée, en-têtes, configurations et priorisation par le risque.</p><a href="https://github.com/teremuhamblin/WebERA">Ouvrir WebERA →</a></article>
+<article class="card wide reveal"><img class="icon" src="assets/icons/blueteam.svg" alt=""><span class="tag">Détection &amp; réponse</span><h3>BLUETeam</h3><p>Détecter, analyser, contenir et répondre : journalisation utile, triage, playbooks défensifs et amélioration continue des contrôles.</p><a href="https://github.com/teremuhamblin/BLUETeam">Ouvrir BLUETeam →</a></article>
+<article class="card wide reveal"><img class="icon" src="assets/icons/redteam.svg" alt=""><span class="tag">Émulation autorisée</span><h3>REDTeam</h3><p>Tester les défenses uniquement sous mandat écrit, avec règles d’engagement, garde-fous, fenêtre d’exercice et restitution orientée remédiation.</p><a href="https://github.com/teremuhamblin/REDTeam">Ouvrir REDTeam →</a></article>
+<article class="card wide reveal"><img class="icon" src="assets/brand/logo.svg" alt=""><span class="tag">Preuve &amp; publication</span><h3>TheMadDoG.tmdg</h3><p>Le portfolio qui documente la méthode, relie les projets et rend l’état qualité visible : workflows, sécurité, changelog et release.</p><a href="https://github.com/teremuhamblin/TheMadDoG.tmdg/releases">Voir les releases →</a></article>
+</div></div></section>
+<section id="methode"><div class="wrap">
+<div class="section-head reveal"><span class="kicker">Méthode</span><h2>Validate-first, toujours.</h2><p>La confiance ne vient pas d’une affirmation : elle vient d’un périmètre, d’observations datées et d’une vérification indépendante.</p></div>
+<div class="method">
+<article class="step reveal"><h3>Cadrer</h3><p>Mandat, actifs, exclusions, fenêtre, contacts et critères d’arrêt sont écrits avant toute action.</p></article>
+<article class="step reveal"><h3>Observer</h3><p>Collecte minimale et proportionnée, sources citées, hypothèses séparées des faits.</p></article>
+<article class="step reveal"><h3>Valider</h3><p>Reproduction contrôlée, impact réel, faux positifs écartés et niveau de confiance explicite.</p></article>
+<article class="step reveal"><h3>Corriger</h3><p>Remédiation priorisée, retest, documentation et fermeture seulement après preuve.</p></article>
+</div></div></section>
+<section id="defense"><div class="wrap">
+<div class="section-head reveal"><span class="kicker">Cadre défensif</span><h2>Ce que ce portfolio fait — et ne fait pas.</h2></div>
+<div class="split">
+<article class="panel reveal"><h3>✓ Dans le périmètre</h3><ul><li>Durcissement, détection, réponse et threat intelligence défensive.</li><li>Exercices autorisés avec règles d’engagement et supervision.</li><li>Documentation reproductible, métriques et retours d’expérience.</li><li>Signalement responsable via la politique de sécurité du dépôt.</li></ul></article>
+<article class="panel reveal"><h3>✕ Hors périmètre</h3><ul><li>Accès non autorisé, contournement de protections ou persistance.</li><li>Publication de secrets, données personnelles ou détails exploitables.</li><li>Automatisation offensive et instructions facilitant une attaque.</li><li>Toute action sans mandat explicite et périmètre borné.</li></ul></article>
+</div></div></section>
+<section id="qualite"><div class="wrap">
+<div class="section-head reveal"><span class="kicker">Qualité vérifiable</span><h2>Des badges qui doivent rester verts.</h2><p>Documentation, déploiement Pages et étiquetage des PR sont contrôlés par GitHub Actions. CodeQL, Dependabot et la détection de secrets sont suivis dans Security and quality.</p></div>
+<div class="panel reveal"><div class="badges">
+<a href="https://github.com/teremuhamblin/TheMadDoG.tmdg/actions/workflows/quality.yml"><img alt="État du workflow Documentation" src="https://github.com/teremuhamblin/TheMadDoG.tmdg/actions/workflows/quality.yml/badge.svg?branch=main"></a>
+<a href="https://github.com/teremuhamblin/TheMadDoG.tmdg/actions/workflows/deploy.yml"><img alt="État du workflow de déploiement GitHub Pages" src="https://github.com/teremuhamblin/TheMadDoG.tmdg/actions/workflows/deploy.yml/badge.svg?branch=main"></a>
+<a href="https://github.com/teremuhamblin/TheMadDoG.tmdg/actions/workflows/pr-labeler.yml"><img alt="État du workflow d’étiquetage des pull requests" src="https://github.com/teremuhamblin/TheMadDoG.tmdg/actions/workflows/pr-labeler.yml/badge.svg?branch=main"></a>
+</div><p class="muted">Objectif permanent : <strong>0 alerte ouverte</strong> dans Code scanning, Dependabot et Secret scanning. Tout rouge est corrigé à sa cause exacte, jamais masqué.</p><p><a href="https://github.com/teremuhamblin/TheMadDoG.tmdg/security">Ouvrir Security and quality →</a></p></div>
+</div></section>
+<section id="docs"><div class="wrap">
+<div class="section-head reveal"><span class="kicker">Documentation</span><h2>Court en surface, complet en profondeur.</h2><p>Le README donne l’essentiel. Les guides détaillent l’architecture, la sécurité, le déploiement et la charte visuelle, avec diagrammes Mermaid et SVG.</p></div>
+<div class="docs">
+<a href="https://github.com/teremuhamblin/TheMadDoG.tmdg/blob/main/docs/README.md">Index des docs<span>Point d’entrée complet</span></a>
+<a href="https://github.com/teremuhamblin/TheMadDoG.tmdg/blob/main/docs/ARCHITECTURE.md">Architecture<span>Flux, composants, Mermaid</span></a>
+<a href="https://github.com/teremuhamblin/TheMadDoG.tmdg/blob/main/docs/PROJETS.md">Projets<span>WebERA · BLUETeam · REDTeam</span></a>
+<a href="https://github.com/teremuhamblin/TheMadDoG.tmdg/blob/main/docs/SECURITE.md">Sécurité<span>Modèle défensif et signalement</span></a>
+<a href="https://github.com/teremuhamblin/TheMadDoG.tmdg/blob/main/docs/DEPLOIEMENT.md">Déploiement<span>GitHub Pages et vérifications</span></a>
+<a href="https://github.com/teremuhamblin/TheMadDoG.tmdg/blob/main/docs/CHARTE_VISUELLE.md">Charte visuelle<span>Thèmes, SVG, accessibilité</span></a>
+<a href="https://github.com/teremuhamblin/TheMadDoG.tmdg/blob/main/docs/STRUCTURE.md">Structure<span>Arborescence du dépôt</span></a>
+<a href="https://github.com/teremuhamblin/TheMadDoG.tmdg/blob/main/CHANGELOG.md">Changelog<span>Historique des versions</span></a>
+</div></div></section>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year">2026</span> TheMadDoG.tmdg — v1.5 · Contenu autorisé et défensif uniquement.</span><span><a href="https://github.com/teremuhamblin/TheMadDoG.tmdg/blob/main/SECURITY.md">Sécurité</a> · <a href="https://github.com/teremuhamblin/TheMadDoG.tmdg/blob/main/SUPPORT.md">Support</a> · <a href="https://github.com/teremuhamblin/TheMadDoG.tmdg/discussions">Discussions</a> · <a href="https://github.com/teremuhamblin/TheMadDoG.tmdg/wiki">Wiki</a></span></div></footer>
+<script>
+var root=document.documentElement,themeBtn=document.getElementById('themeBtn');
+function syncTheme(){themeBtn.setAttribute('aria-pressed',root.dataset.theme==='light'?'true':'false');themeBtn.textContent=root.dataset.theme==='light'?'☀':'◐'}
+themeBtn.addEventListener('click',function(){root.dataset.theme=root.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('tmdg-theme',root.dataset.theme)}catch(e){}syncTheme()});syncTheme();
+var menuBtn=document.getElementById('menuBtn'),links=document.getElementById('links');
+menuBtn.addEventListener('click',function(){var open=links.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open))});
+links.addEventListener('click',function(e){if(e.target.closest('a')){links.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')}});
+document.getElementById('year').textContent=new Date().getFullYear();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+</script>
 </body>
 </html>

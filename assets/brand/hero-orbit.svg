@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-labelledby="title desc">
+<title id="title">Orbite défensive TheMadDoG.tmdg</title><desc id="desc">Trois orbites autour d’un bouclier, reliées aux projets WebERA, BLUETeam et REDTeam.</desc>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".55" stop-color="#a78bfa"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs>
+<circle cx="240" cy="240" r="196" fill="#07111f"/>
+<g fill="none" stroke="url(#g)" stroke-width="4"><ellipse cx="240" cy="240" rx="205" ry="92" transform="rotate(-24 240 240)"/><ellipse cx="240" cy="240" rx="205" ry="92" transform="rotate(38 240 240)" opacity=".65"/><circle cx="240" cy="240" r="138" stroke-dasharray="4 14" opacity=".7"/></g>
+<path d="M240 118l78 31v78c0 66-33 111-78 139-45-28-78-73-78-139v-78z" fill="#0b1a2e" stroke="url(#g)" stroke-width="7" stroke-linejoin="round"/>
+<path d="M196 240l32 32 58-66" fill="none" stroke="#34d399" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<g font-family="ui-monospace,Consolas,monospace" font-size="19" font-weight="700"><circle cx="62" cy="150" r="24" fill="#083344" stroke="#22d3ee" stroke-width="3"/><text x="62" y="157" text-anchor="middle" fill="#a5f3fc">W</text><circle cx="414" cy="150" r="24" fill="#172554" stroke="#60a5fa" stroke-width="3"/><text x="414" y="157" text-anchor="middle" fill="#bfdbfe">B</text><circle cx="240" cy="432" r="24" fill="#4c0519" stroke="#fb7185" stroke-width="3"/><text x="240" y="439" text-anchor="middle" fill="#fecdd3">R</text></g>
+</svg>

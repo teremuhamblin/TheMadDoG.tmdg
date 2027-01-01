@@ -1,48 +1,47 @@
-# Déploiement du portfolio
+# Déploiement — v1.5
 
-> **Version :** 1.3  
-> **Page publiée :** [https://teremuhamblin.github.io/TheMadDoG.tmdg/](https://teremuhamblin.github.io/TheMadDoG.tmdg/)  
-> **Page principale :** [`../index.html`](../index.html)
+> **Site publié :** https://teremuhamblin.github.io/TheMadDoG.tmdg/
+> **Source :** branche `main`, workflow `.github/workflows/deploy.yml`, GitHub Actions.
 
-## GitHub Pages
+```mermaid
+sequenceDiagram
+    participant Dev as Branche v1.5
+    participant PR as Pull request
+    participant CI as Actions qualité
+    participant Main as main
+    participant Pages as GitHub Pages
+    Dev->>PR: Ouvrir la PR
+    PR->>CI: Documentation, liens, SVG, secrets
+    CI-->>PR: Checks verts exigés
+    PR->>Main: Fusion après revue
+    Main->>Pages: Workflow deploy.yml
+    Pages-->>Dev: URL publique vérifiée
+```
 
-Le dépôt utilise une page statique à la racine. Pour vérifier ou configurer sa publication :
+## Workflows
 
-1. Ouvrir **Settings → Pages** dans le dépôt.
-2. Sélectionner **GitHub Actions** comme source de déploiement.
-3. Vérifier que `.github/workflows/pages.yml` est présent sur la branche `main`.
-4. Conserver `main` comme branche contenant le contenu publié.
-5. Attendre la fin du workflow **Deploy portfolio to GitHub Pages**.
-6. Ouvrir l’URL publique et contrôler les liens, le rendu mobile et les thèmes.
-7. Activer HTTPS lorsque GitHub Pages le propose.
+| Workflow | Déclencheur | Rôle | Badge |
+|---|---|---|---|
+| `quality.yml` — Documentation | push, PR, manuel | Fichiers requis, liens relatifs, SVG valides, motifs de secrets | Vert exigé |
+| `deploy.yml` — Pages | push `main`, manuel | Publier le site statique sur GitHub Pages | Vert exigé |
+| `pr-labeler.yml` | PR | Étiquettes selon les chemins modifiés | Vert exigé |
+| CodeQL (configuration par défaut) | push, PR, planifié | Analyse du code | 0 alerte |
 
-En cas d’utilisation d’un domaine personnalisé, remplacer l’URL publique dans le README, `index.html`, les documents et les annonces du dépôt sans conserver d’ancienne destination.
+## Vérification en ligne
 
-## Déploiement automatique
+Après fusion sur `main` :
 
-Le workflow prévu upload l’intégralité du dépôt comme contenu statique puis publie l’artefact via GitHub Pages. Il ne contient aucune étape de compilation : `index.html` doit donc rester à la racine.
+1. Attendre la fin verte du workflow **Déploiement GitHub Pages**.
+2. Ouvrir l’URL publique et vérifier le titre, le hero et les badges.
+3. Basculer thème sombre puis clair ; contrôler les contrastes.
+4. Réduire la fenêtre à une largeur mobile ; ouvrir le menu, vérifier l’absence de défilement horizontal.
+5. Suivre les liens WebERA, BLUETeam, REDTeam et documentation.
+6. Contrôler [Security and quality](https://github.com/teremuhamblin/TheMadDoG.tmdg/security) : 0 alerte ouverte.
 
-Toute modification effectuée sur `main` peut déclencher un nouveau déploiement. Les changements importants doivent passer par une pull request afin de conserver une revue vérifiable.
+## En cas de rouge
 
-## Vérifications avant publication
+Lire le journal du job, identifier la cause exacte (fichier manquant, lien cassé, YAML invalide, action obsolète, alerte réelle), corriger cette cause dans la branche, relancer et ne fusionner qu’une fois les checks verts. Ne jamais désactiver un contrôle pour faire passer une release.
 
-- `index.html` est présent à la racine.
-- Les liens vers les sections `synthese`, `identite`, `cycle`, `arsenal`, `operations`, `validation` et `communications` fonctionnent.
-- Les ancres du README correspondent aux identifiants HTML réels.
-- Les URLs publiques utilisent la même adresse GitHub Pages.
-- Les boutons, liens externes et ressources ont une destination réelle.
-- Le navigation clavier fonctionne sur écran étroit et écran large.
-- Les thèmes clair/sombre et la réduction des animations sont testés.
-- Aucun secret, jeton, mot de passe, donnée personnelle ou contenu confidentiel n’est publié.
-- Le README, `index.html` et les fiches projets restent cohérents.
+## Retour arrière
 
-## Dépannage
-
-| Symptôme | Vérification |
-|:--|:--|
-| Page non publiée | Vérifier les paramètres Pages, le workflow et l’état du dernier déploiement. |
-| Ancienne version visible | Attendre la fin du workflow, vider le cache et vérifier le commit publié. |
-| Erreur 404 | Vérifier que `index.html` existe à la racine et que Pages pointe vers la bonne source. |
-| Lien d’ancre inactif | Comparer le `href` avec l’`id` exact de la section HTML. |
-| Apparence différente | Tester les préférences système, le thème mémorisé et la largeur d’écran. |
-| Problème JavaScript | Vérifier la console et conserver un contenu essentiel utilisable sans JavaScript. |
+Republier le dernier commit vert de `main` ou restaurer la release stable précédente, puis ouvrir une issue décrivant la cause et la correction.
