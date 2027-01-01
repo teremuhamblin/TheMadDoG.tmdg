@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-labelledby="title desc">
+<title id="title">Cycle défensif TheMadDoG.tmdg</title>
+<desc id="desc">Cinq étapes en boucle : cadrer, évaluer, corriger, vérifier, documenter.</desc>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0891b2"/><stop offset=".55" stop-color="#7c3aed"/><stop offset="1" stop-color="#059669"/></linearGradient><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6z" fill="#67e8f9"/></marker></defs>
+<rect width="900" height="560" rx="36" fill="#07111f"/>
+<circle cx="450" cy="280" r="185" fill="none" stroke="url(#g)" stroke-width="5" stroke-dasharray="10 12"/>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+<text x="450" y="268" fill="#f2f7ff" font-size="34" font-weight="700">Cycle défensif</text>
+<text x="450" y="306" fill="#c9daef" font-size="19">autorisé · mesuré · prouvé</text>
+<g font-size="22" font-weight="700" fill="#07111f">
+<circle cx="450" cy="92" r="62" fill="#67e8f9"/><text x="450" y="100">1 · Cadrer</text>
+<circle cx="629" cy="222" r="62" fill="#c4b5fd"/><text x="629" y="230">2 · Évaluer</text>
+<circle cx="561" cy="432" r="62" fill="#6ee7b7"/><text x="561" y="440">3 · Corriger</text>
+<circle cx="339" cy="432" r="62" fill="#fcd34d"/><text x="339" y="440">4 · Vérifier</text>
+<circle cx="271" cy="222" r="62" fill="#f9a8d4"/><text x="271" y="230">5 · Documenter</text>
+</g></g>
+<path d="M510 105 Q590 135 610 165" fill="none" stroke="#67e8f9" stroke-width="4" marker-end="url(#a)"/>
+<path d="M650 285 Q640 370 610 405" fill="none" stroke="#67e8f9" stroke-width="4" marker-end="url(#a)"/>
+<path d="M495 450 L410 450" fill="none" stroke="#67e8f9" stroke-width="4" marker-end="url(#a)"/>
+<path d="M300 380 Q255 320 262 290" fill="none" stroke="#67e8f9" stroke-width="4" marker-end="url(#a)"/>
+<path d="M315 165 Q370 110 385 105" fill="none" stroke="#67e8f9" stroke-width="4" marker-end="url(#a)"/>
+</svg>

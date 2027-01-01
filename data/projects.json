@@ -1,0 +1,12 @@
+{
+  "updated": "2027-01-01",
+  "source": "Releases GitHub vérifiées le 2027-01-01",
+  "projects": [
+    {"repo": "WebERA", "name": "WebERA", "version": "v3.1.0", "status": "Stable", "released": "2027-01-01", "url": "https://github.com/teremuhamblin/WebERA", "summary_fr": "Environnement web d’entraînement et d’évaluation, dans un cadre autorisé.", "summary_en": "Web training and evaluation environment, within an authorized scope."},
+    {"repo": "BLUETeam", "name": "BLUETeam", "version": "v1.1.0", "status": "Stable", "released": "2026-12-31", "url": "https://github.com/teremuhamblin/BLUETeam", "summary_fr": "Défense, détection, durcissement et réponse.", "summary_en": "Defense, detection, hardening and response."},
+    {"repo": "REDTeam", "name": "REDTeam", "version": "v1.1.0", "status": "Stable", "released": "2026-12-31", "url": "https://github.com/teremuhamblin/REDTeam", "summary_fr": "Évaluation autorisée et contrôlée des risques.", "summary_en": "Authorized, controlled risk assessment."},
+    {"repo": "ZERO-TRUST", "name": "ZERO-TRUST", "version": "v1.0.0", "status": "Stable", "released": "2026-12-30", "url": "https://github.com/teremuhamblin/ZERO-TRUST", "summary_fr": "Architecture Zero Trust et moindre privilège.", "summary_en": "Zero Trust architecture and least privilege."},
+    {"repo": "OsintFR", "name": "OsintFR", "version": "v1.3", "status": "Actif", "released": "2026-12-05", "url": "https://github.com/teremuhamblin/OsintFR", "summary_fr": "OSINT francophone responsable, sources publiques.", "summary_en": "Responsible French-language OSINT from public sources."},
+    {"repo": "ProjectUFW", "name": "ProjectUFW", "version": "v1.3.0", "status": "Stable", "released": "2026-12-26", "url": "https://github.com/teremuhamblin/ProjectUFW", "summary_fr": "Pare-feu UFW défensif et preuves mesurées.", "summary_en": "Defensive UFW firewall with measured evidence."}
+  ]
+}

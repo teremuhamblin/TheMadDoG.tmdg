@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TheMadDoG.tmdg — Living registry, defense &amp; evidence</title>
+<meta name="description" content="Portfolio v1.6: living registry of WebERA, BLUETeam, REDTeam, ZERO-TRUST, OsintFR and ProjectUFW, SVG diagrams, accessibility, performance and GitHub quality.">
+<meta name="color-scheme" content="dark light"><meta name="theme-color" content="#07111f">
+<link rel="canonical" href="https://teremuhamblin.github.io/TheMadDoG.tmdg/en/">
+<link rel="alternate" hreflang="fr" href="https://teremuhamblin.github.io/TheMadDoG.tmdg/">
+<link rel="alternate" hreflang="en" href="https://teremuhamblin.github.io/TheMadDoG.tmdg/en/">
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="../assets/brand/banner.svg" fetchpriority="high">
+<style>
+:root{--bg:#07111f;--bg2:#0b1a2e;--card:rgba(255,255,255,.06);--card2:rgba(255,255,255,.1);--text:#f2f7ff;--muted:#c9daef;--line:rgba(160,205,255,.35);--cyan:#67e8f9;--violet:#c4b5fd;--green:#6ee7b7;--amber:#fcd34d;--shadow:0 24px 70px rgba(0,0,0,.4);--radius:24px}
+[data-theme=light]{--bg:#f4f8fd;--bg2:#e8f1fb;--card:rgba(255,255,255,.85);--card2:#fff;--text:#0b1c30;--muted:#2f4a67;--line:rgba(20,70,120,.35);--cyan:#0369a1;--violet:#6d28d9;--green:#047857;--amber:#b45309;--shadow:0 24px 60px rgba(15,50,90,.16)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(103,232,249,.22),transparent 60%),radial-gradient(800px 500px at -10% 20%,rgba(196,181,253,.2),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2));color:var(--text);line-height:1.65}
+a{color:var(--cyan)}img{max-width:100%;height:auto;display:block}:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:1rem;top:-4rem;background:var(--amber);color:#111;padding:.7rem 1rem;border-radius:12px;z-index:99;font-weight:800}.skip:focus{top:1rem}
+.wrap{width:min(1180px,calc(100% - 2rem));margin-inline:auto}header{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:color-mix(in srgb,var(--bg) 86%,transparent);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:1rem;min-height:72px}.brand{display:flex;align-items:center;gap:.7rem;color:var(--text);text-decoration:none;font-weight:900}.brand small{display:block;color:var(--muted)}
+.links{margin-left:auto;display:flex;gap:.35rem;align-items:center}.links a{color:var(--text);text-decoration:none;padding:.65rem .8rem;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}.links a:hover{background:var(--card2)}
+button{font:inherit;cursor:pointer;min-height:44px;min-width:44px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:.55rem .9rem}.menu-btn{display:none;margin-left:auto}
+.hero{padding:clamp(3.5rem,8vw,7rem) 0 3rem;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}.eyebrow{display:inline-flex;border:1px solid var(--line);background:var(--card);padding:.4rem .8rem;border-radius:999px;color:var(--muted);font-weight:750}
+h1{font-size:clamp(2.6rem,6vw,5.2rem);line-height:.98;letter-spacing:-.04em;margin:1rem 0}h1 .grad{background:linear-gradient(90deg,var(--cyan),var(--violet),var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(1.08rem,2vw,1.3rem);color:var(--muted);max-width:62ch}.actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem}.btn{display:inline-flex;align-items:center;min-height:48px;padding:.75rem 1.15rem;border-radius:999px;text-decoration:none;font-weight:850;border:1px solid var(--line);color:var(--text);background:var(--card)}.btn.primary{background:linear-gradient(90deg,#0891b2,#7c3aed);color:#fff;border:0}
+.banner{border-radius:32px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:1rem 0 2rem}.stat,.card,.panel,figure{border:1px solid var(--line);background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow)}.stat{padding:1.1rem}.stat strong{font-size:1.7rem;display:block}.stat span{color:var(--muted)}
+section{padding:clamp(3rem,7vw,5.5rem) 0;content-visibility:auto;contain-intrinsic-size:auto 700px}.section-head{max-width:72ch;margin-bottom:2rem}.kicker{color:var(--cyan);font-weight:850;letter-spacing:.14em;text-transform:uppercase;font-size:.82rem}h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.05;margin:.4rem 0}.section-head p,.card p,.panel p,figcaption{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem}.card{grid-column:span 2;padding:1.4rem}.card.wide{grid-column:span 3}.card h3{margin:.8rem 0 .4rem;font-size:1.35rem}.icon{width:56px;height:56px}.meta{display:flex;gap:.5rem;flex-wrap:wrap;margin:.8rem 0}.pill{border:1px solid var(--line);border-radius:999px;padding:.25rem .65rem;font-weight:800;color:var(--green);background:var(--card2)}.pill.version{color:var(--cyan)}.card a{font-weight:850}
+.diagrams{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}figure{margin:0;padding:1rem}figcaption{padding-top:.8rem}.split{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.panel{padding:1.5rem}.panel ul{padding-left:1.2rem;color:var(--muted)}.badges{display:flex;gap:.7rem;flex-wrap:wrap}.badges img{height:28px;width:auto}
+footer{border-top:1px solid var(--line);padding:2.5rem 0;color:var(--muted)}.foot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+@media(max-width:900px){.hero,.split{grid-template-columns:1fr}.card,.card.wide{grid-column:span 3}.diagrams{grid-template-columns:1fr}.links{position:absolute;top:72px;left:1rem;right:1rem;display:none;flex-direction:column;align-items:stretch;background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:1rem}.links.open{display:flex}.menu-btn{display:inline-flex}}
+@media(max-width:600px){.wrap{width:min(100% - 1.25rem,1180px)}.stats{grid-template-columns:1fr 1fr}.card,.card.wide{grid-column:span 6}.brand small{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
+<script>try{var t=localStorage.getItem('tmdg-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: light)').matches)document.documentElement.dataset.theme='light'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><nav class="wrap nav" aria-label="Main navigation">
+<a class="brand" href="#top"><img src="../assets/brand/logo.svg" alt="" width="42" height="42"><span>TheMadDoG.tmdg<small>Portfolio · v1.6 · English</small></span></a>
+<button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="links">Menu</button>
+<div class="links" id="links"><a href="#registry">Registry</a><a href="#diagrams">Diagrams</a><a href="#accessibility">Accessibility</a><a href="#quality">Quality</a><a href="../" hreflang="fr" lang="fr">Français</a></div>
+<button id="themeBtn" aria-label="Toggle dark or light theme" title="Dark / light theme">◐</button>
+</nav></header>
+<main id="content">
+<div class="wrap hero" id="top"><div>
+<span class="eyebrow">● v1.6 · Living registry · Authorized &amp; defensive</span>
+<h1>Understand.<br><span class="grad">Reduce risk.</span><br>Prove it.</h1>
+<p class="lead">A living registry of authorized, defensive security projects: verified versions and statuses, SVG diagrams, careful accessibility and performance, in English and French.</p>
+<div class="actions"><a class="btn primary" href="#registry">Explore the registry</a><a class="btn" href="https://github.com/teremuhamblin/TheMadDoG.tmdg">View the GitHub repository</a></div>
+</div><img class="banner" src="../assets/brand/banner.svg" alt="TheMadDoG.tmdg banner" width="1200" height="630" fetchpriority="high"></div>
+<div class="wrap stats" aria-label="v1.6 indicators"><div class="stat"><strong>6</strong><span>projects in the registry</span></div><div class="stat"><strong>0</strong><span>open security alerts</span></div><div class="stat"><strong>EN · FR</strong><span>bilingual site and README</span></div><div class="stat"><strong>3</strong><span>SVG diagrams displayed</span></div></div>
+<section id="registry"><div class="wrap">
+<div class="section-head"><span class="kicker">Living registry</span><h2>Projects, versions and statuses</h2><p>Single source: <a href="../data/projects.json">data/projects.json</a>, verified on <time datetime="2027-01-01">January 1, 2027</time>. Cards are the static fallback; the script syncs them from the registry, with no third-party resource.</p></div>
+<div class="grid">
+<article class="card" data-repo="WebERA"><img class="icon" src="../assets/icons/webera.svg" alt="" width="56" height="56" loading="lazy"><h3>WebERA</h3><div class="meta"><span class="pill version" data-version>v3.1.0</span><span class="pill" data-status>Stable</span></div><p>Web training and evaluation environment, within an authorized scope.</p><p><small data-date>Released 2027-01-01</small></p><a href="https://github.com/teremuhamblin/WebERA">Open WebERA →</a></article>
+<article class="card" data-repo="BLUETeam"><img class="icon" src="../assets/icons/blueteam.svg" alt="" width="56" height="56" loading="lazy"><h3>BLUETeam</h3><div class="meta"><span class="pill version" data-version>v1.1.0</span><span class="pill" data-status>Stable</span></div><p>Defense, detection, hardening and response.</p><p><small data-date>Released 2026-12-31</small></p><a href="https://github.com/teremuhamblin/BLUETeam">Open BLUETeam →</a></article>
+<article class="card" data-repo="REDTeam"><img class="icon" src="../assets/icons/redteam.svg" alt="" width="56" height="56" loading="lazy"><h3>REDTeam</h3><div class="meta"><span class="pill version" data-version>v1.1.0</span><span class="pill" data-status>Stable</span></div><p>Authorized, controlled risk assessment.</p><p><small data-date>Released 2026-12-31</small></p><a href="https://github.com/teremuhamblin/REDTeam">Open REDTeam →</a></article>
+<article class="card" data-repo="ZERO-TRUST"><h3>ZERO-TRUST</h3><div class="meta"><span class="pill version" data-version>v1.0.0</span><span class="pill" data-status>Stable</span></div><p>Zero Trust architecture and least privilege.</p><p><small data-date>Released 2026-12-30</small></p><a href="https://github.com/teremuhamblin/ZERO-TRUST">Open ZERO-TRUST →</a></article>
+<article class="card" data-repo="OsintFR"><h3>OsintFR</h3><div class="meta"><span class="pill version" data-version>v1.3</span><span class="pill" data-status>Active</span></div><p>Responsible French-language OSINT from public sources.</p><p><small data-date>Released 2026-12-05</small></p><a href="https://github.com/teremuhamblin/OsintFR">Open OsintFR →</a></article>
+<article class="card" data-repo="ProjectUFW"><h3>ProjectUFW</h3><div class="meta"><span class="pill version" data-version>v1.3.0</span><span class="pill" data-status>Stable</span></div><p>Defensive UFW firewall with measured evidence.</p><p><small data-date>Released 2026-12-26</small></p><a href="https://github.com/teremuhamblin/ProjectUFW">Open ProjectUFW →</a></article>
+</div></div></section>
+<section id="diagrams"><div class="wrap">
+<div class="section-head"><span class="kicker">SVG diagrams</span><h2>Architecture, cycle, ecosystem</h2><p>Three complementary, accessible views (title and description inside each SVG), lazy-loaded.</p></div>
+<div class="diagrams">
+<figure><img src="../assets/diagrams/architecture.svg" alt="Portfolio architecture diagram" width="900" height="560" loading="lazy" decoding="async"><figcaption><strong>Architecture</strong> — static site, JSON registry, docs and CI.</figcaption></figure>
+<figure><img src="../assets/diagrams/cycle.svg" alt="Five-step defensive lifecycle" width="900" height="560" loading="lazy" decoding="async"><figcaption><strong>Cycle</strong> — scope, assess, fix, verify, document.</figcaption></figure>
+<figure><img src="../assets/diagrams/ecosysteme.svg" alt="Ecosystem of the six registry projects" width="900" height="560" loading="lazy" decoding="async"><figcaption><strong>Ecosystem</strong> — six projects linked to the portfolio.</figcaption></figure>
+</div></div></section>
+<section id="accessibility"><div class="wrap">
+<div class="section-head"><span class="kicker">Accessibility &amp; performance</span><h2>Readable, navigable, fast</h2></div>
+<div class="split">
+<article class="panel"><h3>Accessibility</h3><ul><li>Stronger contrast in both themes.</li><li>Full keyboard navigation, visible amber focus, skip link.</li><li>Touch targets of at least 44 px, mobile menu with <code>aria-expanded</code>.</li><li><code>prefers-reduced-motion</code> respected.</li></ul></article>
+<article class="panel"><h3>Performance</h3><ul><li>No third-party fonts, scripts or trackers; inline CSS and JS.</li><li>Priority banner (<code>fetchpriority</code>), lazy-loaded images elsewhere.</li><li>Declared image dimensions: no layout shift.</li><li><code>content-visibility:auto</code> sections, lightweight same-origin JSON.</li></ul></article>
+</div></div></section>
+<section id="quality"><div class="wrap">
+<div class="section-head"><span class="kicker">Verifiable quality</span><h2>0 alerts, green workflows</h2><p>CodeQL, Dependabot and secret scanning at 0 open alerts. Live badges from GitHub Actions.</p></div>
+<div class="badges">
+<a href="https://github.com/teremuhamblin/TheMadDoG.tmdg/actions/workflows/quality.yml"><img src="https://github.com/teremuhamblin/TheMadDoG.tmdg/actions/workflows/quality.yml/badge.svg?branch=main" alt="Documentation badge" width="190" height="28" loading="lazy"></a>
+<a href="https://github.com/teremuhamblin/TheMadDoG.tmdg/actions/workflows/deploy.yml"><img src="https://github.com/teremuhamblin/TheMadDoG.tmdg/actions/workflows/deploy.yml/badge.svg?branch=main" alt="GitHub Pages deployment badge" width="230" height="28" loading="lazy"></a>
+<a href="https://github.com/teremuhamblin/TheMadDoG.tmdg/actions/workflows/pr-labeler.yml"><img src="https://github.com/teremuhamblin/TheMadDoG.tmdg/actions/workflows/pr-labeler.yml/badge.svg?branch=main" alt="Pull request labeler badge" width="250" height="28" loading="lazy"></a>
+</div></div></section>
+</main>
+<footer><div class="wrap foot"><span>TheMadDoG.tmdg · v1.6 · Authorized, defensive content only.</span><span><a href="../" hreflang="fr" lang="fr">Français</a> · <a href="https://github.com/teremuhamblin/TheMadDoG.tmdg/blob/main/README.en.md">English README</a> · <a href="https://github.com/teremuhamblin/TheMadDoG.tmdg/wiki">Wiki</a></span></div></footer>
+<script>
+(function(){var b=document.getElementById('themeBtn');b.addEventListener('click',function(){var n=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=n;try{localStorage.setItem('tmdg-theme',n)}catch(e){}});
+var m=document.getElementById('menuBtn'),l=document.getElementById('links');m.addEventListener('click',function(){var o=l.classList.toggle('open');m.setAttribute('aria-expanded',o)});l.addEventListener('click',function(e){if(e.target.tagName==='A'){l.classList.remove('open');m.setAttribute('aria-expanded','false')}});
+fetch('../data/projects.json',{headers:{'Accept':'application/json'}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){d.projects.forEach(function(p){var c=document.querySelector('[data-repo="'+p.repo+'"]');if(!c)return;var v=c.querySelector('[data-version]'),s=c.querySelector('[data-status]'),t=c.querySelector('[data-date]');if(v)v.textContent=p.version;if(s)s.textContent=p.status==='Actif'?'Active':p.status;if(t)t.textContent='Released '+p.released;})}).catch(function(){});})();
+</script>
+</body>
+</html>

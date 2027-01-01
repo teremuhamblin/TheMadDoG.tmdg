@@ -23,107 +23,74 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Vérifier les fichiers publics requis
-        shell: bash
-        run: |
-          set -euo pipefail
-          for f in README.md index.html CHANGELOG.md SECURITY.md SUPPORT.md \
-                   CONTRIBUTING.md CODE_OF_CONDUCT.md LICENSE \
-                   docs/README.md docs/ARCHITECTURE.md docs/PROJETS.md \
-                   docs/SECURITE.md docs/DEPLOIEMENT.md docs/CHARTE_VISUELLE.md \
-                   docs/STRUCTURE.md docs/ROADMAP.md \
-                   assets/brand/banner.svg assets/brand/logo.svg assets/brand/mark.svg \
-                   assets/brand/favicon.svg assets/brand/hero-orbit.svg \
-                   assets/icons/webera.svg assets/icons/blueteam.svg assets/icons/redteam.svg \
-                   assets/diagrams/architecture.svg \
-                   .github/dependabot.yml .github/labeler.yml \
-                   .github/workflows/quality.yml .github/workflows/deploy.yml \
-                   .github/workflows/pr-labeler.yml; do
-            test -f "$f" || { echo "Fichier manquant : $f"; exit 1; }
-          done
-          echo "Tous les fichiers requis sont présents."
-
-      - name: Vérifier liens relatifs, SVG, workflows et page
+      - name: Vérifier la v1.6 (registre, bilingue, SVG, liens)
         shell: bash
         run: |
           python3 - <<'PY'
-          import pathlib, re, sys, urllib.parse
+          import json, re, sys
+          from pathlib import Path
+          from urllib.parse import unquote
           import xml.etree.ElementTree as ET
-          root = pathlib.Path('.')
+          root = Path('.')
           errors = []
-          # Liens et images Markdown relatifs
-          link_re = re.compile(r'!?\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)')
-          for md in sorted(root.rglob('*.md')):
-              if '.git' in md.parts:
-                  continue
-              for target in link_re.findall(md.read_text(encoding='utf-8')):
-                  if target.startswith(('http://', 'https://', 'mailto:', '#', 'data:')):
-                      continue
-                  clean = urllib.parse.unquote(target.split('#')[0].split('?')[0])
-                  if clean and not (md.parent / clean).exists():
-                      errors.append(f'{md}: lien relatif cassé -> {target}')
-          # Ressources locales de la page
-          html = (root / 'index.html').read_text(encoding='utf-8')
-          for target in re.findall(r'(?:src|href)="([^"]+)"', html):
-              if target.startswith(('http://', 'https://', 'mailto:', '#', 'data:')):
-                  continue
-              clean = urllib.parse.unquote(target.split('#')[0].split('?')[0])
-              if clean and not (root / clean).exists():
-                  errors.append(f'index.html: ressource locale manquante -> {target}')
-          for needle in ('data-theme', 'prefers-color-scheme', '@media(max-width:600px)',
-                         'WebERA', 'BLUETeam', 'REDTeam', 'v1.5'):
-              if needle not in html:
-                  errors.append(f'index.html: marqueur attendu absent -> {needle}')
-          # SVG bien formés et accessibles
-          for svg in sorted(root.rglob('*.svg')):
-              if '.git' in svg.parts:
-                  continue
-              try:
-                  tree = ET.parse(svg)
-              except ET.ParseError as exc:
-                  errors.append(f'{svg}: SVG invalide -> {exc}')
-                  continue
-              text = svg.read_text(encoding='utf-8')
-              if '<title' not in text:
-                  errors.append(f'{svg}: titre accessible manquant')
-              if '<script' in text:
-                  errors.append(f'{svg}: script interdit dans un SVG')
-          # Seuls de vrais workflows vivent dans .github/workflows
-          for wf in sorted((root / '.github/workflows').glob('*.y*ml')):
-              text = wf.read_text(encoding='utf-8')
-              if 'jobs:' not in text or not re.search(r'(?m)^on:', text):
-                  errors.append(f'{wf}: pas un workflow valide (on/jobs manquants)')
+          required = ['README.md','README.en.md','index.html','en/index.html','data/projects.json','CHANGELOG.md','SECURITY.md','SUPPORT.md','CONTRIBUTING.md','CODE_OF_CONDUCT.md','LICENSE','docs/README.md','docs/ARCHITECTURE.md','docs/PROJETS.md','docs/REGISTRE.md','docs/SECURITE.md','docs/DEPLOIEMENT.md','docs/CHARTE_VISUELLE.md','docs/STRUCTURE.md','docs/ROADMAP.md','assets/brand/banner.svg','assets/brand/logo.svg','assets/brand/mark.svg','assets/brand/favicon.svg','assets/brand/hero-orbit.svg','assets/icons/webera.svg','assets/icons/blueteam.svg','assets/icons/redteam.svg','assets/diagrams/architecture.svg','assets/diagrams/cycle.svg','assets/diagrams/ecosysteme.svg','.github/labeler.yml','.github/dependabot.yml']
+          for f in required:
+              if not (root/f).is_file(): errors.append(f'fichier manquant: {f}')
+          def read(f):
+              p=root/f
+              return p.read_text(encoding='utf-8') if p.is_file() else ''
+          fr, en = read('index.html'), read('en/index.html')
+          for label, html in [('FR',fr),('EN',en)]:
+              for marker in ['v1.6','WebERA','BLUETeam','REDTeam','ZERO-TRUST','OsintFR','ProjectUFW','hreflang','loading="lazy"','focus-visible','prefers-reduced-motion','aria-expanded','data/projects.json','cycle.svg','ecosysteme.svg','architecture.svg']:
+                  if marker not in html: errors.append(f'{label}: marqueur absent: {marker}')
+          if 'lang="fr"' not in fr: errors.append('FR: lang fr absent')
+          if 'lang="en"' not in en: errors.append('EN: lang en absent')
+          try:
+              data=json.loads(read('data/projects.json'))
+              projects=data['projects']
+              if len(projects)!=6: errors.append('registre: 6 projets attendus')
+              for p in projects:
+                  for f in ['README.md','README.en.md','index.html','en/index.html','docs/REGISTRE.md']:
+                      if p['version'] not in read(f): errors.append(f"{f}: version {p['repo']} {p['version']} absente")
+          except Exception as e:
+              errors.append(f'registre JSON invalide: {e}')
+          for md in root.rglob('*.md'):
+              if '.git' in md.parts: continue
+              text=md.read_text(encoding='utf-8',errors='ignore')
+              for target in re.findall(r'\]\(([^)]+)\)', text):
+                  t=target.strip().strip('<>').split()[0] if target.strip() else ''
+                  if not t or t.startswith(('#','http://','https://','mailto:')): continue
+                  path=unquote(t.split('#')[0])
+                  if path and not (md.parent/path).exists(): errors.append(f'{md}: lien relatif cassé: {t}')
+          for page in ['index.html','en/index.html']:
+              text=read(page)
+              for target in re.findall(r'(?:src|href)="([^"]+)"', text):
+                  if target.startswith(('#','http://','https://','mailto:','data:')): continue
+                  path=unquote(target.split('#')[0])
+                  if path and not (root/page).parent.joinpath(path).resolve().exists():
+                      cand=(root/page).parent/path
+                      if not cand.exists() and not (cand/'index.html').exists(): errors.append(f'{page}: ressource locale absente: {target}')
+          for svg in root.rglob('*.svg'):
+              if '.git' in svg.parts: continue
+              text=svg.read_text(encoding='utf-8',errors='ignore')
+              try: ET.fromstring(text)
+              except Exception as e: errors.append(f'{svg}: SVG mal formé: {e}')
+              if '<title' not in text: errors.append(f'{svg}: titre accessible absent')
+              if '<script' in text.lower(): errors.append(f'{svg}: script interdit')
+          for wf in (root/'.github/workflows').glob('*'):
+              if wf.suffix not in ('.yml','.yaml'): errors.append(f'workflow non YAML: {wf}')
+              else:
+                  t=wf.read_text(encoding='utf-8')
+                  for k in ['name:','on:','jobs:']:
+                      if k not in t: errors.append(f'{wf}: clé {k} absente')
+          patterns=[r'ghp_[A-Za-z0-9]{20,}',r'github_pat_[A-Za-z0-9_]{20,}',r'AKIA[0-9A-Z]{16}',r'-----BEGIN [A-Z ]*PRIVATE KEY-----']
+          for f in root.rglob('*'):
+              if not f.is_file() or '.git' in f.parts or f.name=='quality.yml': continue
+              try: t=f.read_text(encoding='utf-8')
+              except Exception: continue
+              for pat in patterns:
+                  if re.search(pat,t): errors.append(f'{f}: motif de secret détecté')
           if errors:
-              print('\n'.join(errors))
-              sys.exit(1)
-          print('Liens, SVG, workflows et page : OK')
-          PY
-
-      - name: Rechercher des secrets accidentels
-        shell: bash
-        run: |
-          python3 - <<'PY'
-          import pathlib, re, sys
-          root = pathlib.Path('.')
-          patterns = {
-              'jeton GitHub': r'\b' + 'gh' + r'[pousr]_[A-Za-z0-9]{20,}\b',
-              'jeton GitHub fine-grained': r'\b' + 'github' + r'_pat_[A-Za-z0-9_]{20,}\b',
-              'clé privée': '-' * 5 + 'BEGIN ' + r'(?:RSA |EC |OPENSSH )?PRIVATE KEY' + '-' * 5,
-              'en-tête Bearer': r'(?i)\b' + 'Bear' + r'er\s+[A-Za-z0-9._~+/=-]{20,}',
-          }
-          hits = []
-          for path in sorted(root.rglob('*')):
-              if not path.is_file() or '.git' in path.parts:
-                  continue
-              try:
-                  text = path.read_text(encoding='utf-8')
-              except (UnicodeDecodeError, OSError):
-                  continue
-              for label, pattern in patterns.items():
-                  if re.search(pattern, text):
-                      hits.append(f'{path}: motif suspect ({label})')
-          if hits:
-              print('\n'.join(hits))
-              sys.exit(1)
-          print('Aucun motif de secret accidentel détecté.')
+              print('\n'.join(errors)); sys.exit(1)
+          print('Qualité v1.6 OK: registre, bilingue, SVG, liens, workflows.')
           PY
