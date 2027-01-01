@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+<title id="title">Architecture TheMadDoG.tmdg v1.5</title><desc id="desc">Le dépôt alimente les contrôles qualité et sécurité, puis GitHub Pages, avec liens vers WebERA, BLUETeam et REDTeam.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#67e8f9"/></marker></defs>
+<rect width="1200" height="560" rx="32" fill="#07111f"/>
+<g font-family="system-ui,-apple-system,Segoe UI,sans-serif" text-anchor="middle">
+<text x="600" y="62" fill="#f8fafc" font-size="34" font-weight="800">Architecture v1.5 — preuve avant publication</text>
+<g font-size="24" font-weight="750">
+<rect x="60" y="210" width="230" height="130" rx="24" fill="#0b1a2e" stroke="#22d3ee" stroke-width="3"/><text x="175" y="265" fill="#e0f2fe">Dépôt GitHub</text><text x="175" y="302" fill="#94a3b8" font-size="19">index · docs · SVG</text>
+<rect x="400" y="110" width="300" height="130" rx="24" fill="#111827" stroke="#a78bfa" stroke-width="3"/><text x="550" y="165" fill="#ede9fe">Contrôles qualité</text><text x="550" y="202" fill="#94a3b8" font-size="19">Actions · liens · badges</text>
+<rect x="400" y="320" width="300" height="130" rx="24" fill="#052e2b" stroke="#34d399" stroke-width="3"/><text x="550" y="375" fill="#d1fae5">Security and quality</text><text x="550" y="412" fill="#94a3b8" font-size="19">CodeQL · Dependabot · secrets</text>
+<rect x="820" y="210" width="300" height="130" rx="24" fill="#082f49" stroke="#38bdf8" stroke-width="3"/><text x="970" y="265" fill="#e0f2fe">GitHub Pages</text><text x="970" y="302" fill="#94a3b8" font-size="19">sombre/clair · mobile</text>
+</g>
+<g stroke="#67e8f9" stroke-width="4" fill="none" marker-end="url(#arrow)"><path d="M290 250C340 225 350 190 400 180"/><path d="M290 305C340 335 350 370 400 380"/><path d="M700 180C770 200 760 235 820 250"/><path d="M700 380C770 360 760 325 820 305"/></g>
+<text x="600" y="515" fill="#cbd5e1" font-size="22">Projets reliés : WebERA · BLUETeam · REDTeam — contenu autorisé et défensif uniquement</text>
+</g></svg>
