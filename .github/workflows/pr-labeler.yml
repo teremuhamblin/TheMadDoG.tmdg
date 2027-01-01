@@ -15,11 +15,14 @@ permissions:
 jobs:
   label:
     name: Étiqueter selon les chemins modifiés
-    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: Vérifier la configuration (déclenchement manuel)
+        if: github.event_name == 'workflow_dispatch'
+        run: echo "Labeler prêt : la configuration .github/labeler.yml sera appliquée aux pull requests."
       - name: Appliquer les étiquettes
+        if: github.event_name == 'pull_request'
         uses: actions/labeler@v7
         with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
