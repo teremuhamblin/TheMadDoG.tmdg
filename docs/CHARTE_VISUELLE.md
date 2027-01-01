@@ -1,32 +1,57 @@
-# Identité visuelle du portfolio
+# Charte visuelle — design 2026 v1.5
 
-## Aperçu
+![Bannière TheMadDoG.tmdg v1.5](../assets/brand/banner.svg)
 
-![Bannière abstraite du portfolio TheMadDoG.tmdg](../assets/brand/banner.svg)
-
-Marque simple disponible également en [version SVG](../assets/brand/mark.svg). Cette identité prolonge le thème violet/noir du site `index.html` tout en utilisant un cyan mesuré pour les accents fonctionnels.
+![Logo](../assets/brand/logo.svg) ![Marque](../assets/brand/mark.svg) ![Orbite du hero](../assets/brand/hero-orbit.svg)
 
 ## Direction artistique
 
-La page web définit sa propre palette dans ses variables CSS. Les visuels du dépôt reprennent une base sombre, des repères violets et des accents cyan : ils sont complémentaires, mais ne doivent pas être considérés comme la source exacte des couleurs CSS du site.
+Tendances 2026 appliquées avec sobriété : verre dépoli (`backdrop-filter`), dégradés aurora cyan → violet → vert, cartes bento, grands titres resserrés, micro-interactions au survol, révélation douce au défilement et respect de `prefers-reduced-motion`. Aucun effet ne doit nuire à la lisibilité ni à la preuve.
 
-| Rôle | Site `index.html` | Visuels du dépôt |
-|:--|:--|:--|
-| Fond profond | `#050505` | `#080A12` |
-| Surface | `#0B0B0D` / `#111114` | `#111827` |
-| Accent principal | `#9D00FF` | `#A78BFA` |
-| Accent secondaire | `#D1A3FF` | `#67E8F9` |
-| Texte | `#F5F5F5` | `#F8FAFC` |
+## Palette
 
-## Typographie
+| Rôle | Sombre | Clair |
+|---|---|---|
+| Fond | `#07111f` → `#0b1a2e` | `#f4f8fd` → `#e8f1fb` |
+| Texte | `#eef6ff` | `#10233c` |
+| Texte secondaire | `#a9bdd3` | `#4c637e` |
+| Accent cyan | `#22d3ee` | `#0369a1` |
+| Accent violet | `#a78bfa` | `#6d28d9` |
+| Succès | `#34d399` | `#047857` |
+| Focus | `#fbbf24` | `#b45309` |
 
-Le site privilégie une pile monospace système et les visuels utilisent des polices système. Il n’y a pas de chargement de police externe requis. Les contenus importants doivent rester du vrai texte HTML ou Markdown et ne pas être intégrés uniquement à une image.
+## Thème sombre / clair
 
-## Règles d’utilisation
+Préférence système au premier affichage, bascule manuelle mémorisée localement, contrastes vérifiés dans les deux thèmes — y compris le terminal, les badges et les cartes.
 
-- Les SVG sont des illustrations autonomes et redimensionnables.
-- Conserver le contraste et ne pas transmettre une information par la couleur seule.
-- Ajouter un texte alternatif descriptif aux images porteuses de sens.
-- Respecter les réglages de réduction des animations.
-- Les badges et éléments décoratifs ne constituent pas une accréditation ni une validation officielle.
-- Ne pas ajouter de logos de tiers sans vérifier les conditions d’usage.
+## Visuels SVG
+
+| Fichier | Usage |
+|---|---|
+| `assets/brand/banner.svg` | README, hero, partage social (1200 × 630) |
+| `assets/brand/logo.svg` | Navigation, README, carte portfolio |
+| `assets/brand/mark.svg` | Marque compacte |
+| `assets/brand/favicon.svg` | Icône du navigateur |
+| `assets/brand/hero-orbit.svg` | Orbite WebERA / BLUETeam / REDTeam |
+| `assets/icons/webera.svg` | Carte WebERA |
+| `assets/icons/blueteam.svg` | Carte BLUETeam |
+| `assets/icons/redteam.svg` | Carte REDTeam |
+| `assets/diagrams/architecture.svg` | Schéma dans la documentation |
+
+Chaque SVG porte un titre et une description accessibles, des dégradés définis localement et aucun script ni ressource externe.
+
+## Responsive et accessibilité
+
+- Mobile d’abord : une colonne sous 600 px, menu accessible sous 900 px.
+- Cibles tactiles ≥ 44 px, focus visible, lien d’évitement, ordre de titres logique.
+- Textes alternatifs significatifs ; visuels décoratifs masqués aux lecteurs d’écran.
+- Animations désactivées si l’utilisateur préfère les mouvements réduits.
+
+```mermaid
+flowchart LR
+    S[Système sombre ou clair] --> T[Thème initial]
+    T --> U[Bascule manuelle]
+    U --> L[Choix mémorisé localement]
+    T --> C[Contrastes vérifiés]
+    C --> M[Mobile et bureau]
+```
