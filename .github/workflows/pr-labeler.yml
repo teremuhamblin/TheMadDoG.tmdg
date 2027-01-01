@@ -6,6 +6,7 @@ on:
       - opened
       - synchronize
       - reopened
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -14,6 +15,7 @@ permissions:
 jobs:
   label:
     name: Étiqueter selon les chemins modifiés
+    if: github.event_name == 'pull_request_target'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
