@@ -38,3 +38,8 @@ flowchart LR
 5. Le workflow Documentation contrôle le JSON, les versions et les marqueurs FR/EN.
 
 Retour : [documentation](README.md) · [projets](PROJETS.md) · [architecture](ARCHITECTURE.md)
+
+
+## Fraîcheur du registre
+
+Si la date de vérification affichée date de plus de 30 jours, relire les releases Latest des six projets avant de citer leurs versions. Une version non revérifiée doit être présentée comme « dernière version vérifiée le … », jamais comme la version courante.
